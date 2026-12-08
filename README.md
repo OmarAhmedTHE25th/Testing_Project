@@ -1,46 +1,129 @@
-# Banking System — Section E: Test-Driven Development (TDD)
+# Banking System — Software Testing, Validation & Verification
 
-Java 21 + JUnit 5 implementation of **Section E: Test-Driven Development (TDD) for New Feature ("Client Credit Score Check")** from the Software Testing, Validation, and Verification term project.
+Term project for **Software Testing, Validation, and Verification (CSE341 / CSE338 / CSE225)** — *Designing and Executing Tests for a Banking System* (Java 21 + JUnit 5).
 
-## Project Structure
+## About the Project
+
+This repository contains the test suites, supporting Java modules, and testing documentation for a simplified banking system covering:
+
+- Client onboarding and profile management
+- Account transactions (deposit, withdrawal, transfer)
+- Account lifecycle states (`Unverified` → `Verified` → `Suspended` → `Closed`, plus `Appeal` from `Suspended` → `Verified`)
+- End-to-end testing methodologies:
+  - **Section A:** Black-Box Testing (Equivalence Partitioning & Boundary Value Analysis)
+  - **Section B:** White-Box Testing (Control Flow Graphs, decision/branch coverage)
+  - **Section C:** UI Testing (input validation, state-dependent controls, Selenium/manual checklists)
+  - **Section D:** State-Based Testing (state transition matrix & illegal transition checks)
+  - **Mutation Testing:** Manual mutants (M1–M6), mutant killing, and mutation score calculation
+  - **Integration Testing:** GUI → Controller → Service/Account flows
+  - **Section E:** Test-Driven Development (TDD) for the *Client Credit Score Check* feature *(implemented)*
+
+---
+
+## Repository Structure
 
 ```text
 Testing_Project/
-├── pom.xml                                                     # Maven configuration (Java 21, JUnit 5.10.2)
-├── run-tests.ps1                                               # One-command JUnit 5 runner (JDK 21)
-├── docs/
-│   └── SectionE_TDD_Report.md                                  # Test Plan, Expected Behavior, Test Cases & TDD Summary
+├── pom.xml                                  # Maven build config (Java 21, JUnit 5.10.2)
+├── run-tests.ps1                            # PowerShell JUnit 5 test runner (no Maven needed)
+├── README.md                                # Project overview, structure & contribution guide
+├── docs/                                    # Reports, test case tables, CFGs, matrices & summaries
+│   ├── SectionA_BlackBox_Report.md          # (Planned) EP & BVA tables
+│   ├── SectionB_WhiteBox_Report.md          # (Planned) CFGs & branch coverage
+│   ├── SectionC_UI_Report.md                # (Planned) UI bug list & functional checklist
+│   ├── SectionD_StateBased_Report.md        # (Planned) State transition matrix & scenarios
+│   ├── Mutation_Testing_Report.md           # (Planned) Mutants M1–M6 & mutation score
+│   └── SectionE_TDD_Report.md               # (Done) Test plan, expected behavior, cases & summary
 └── src/
     ├── main/java/com/banking/
     │   ├── model/
-    │   │   └── Account.java                                    # Core Account model from specification
-    │   └── credit/
-    │       ├── CreditRating.java                               # EXCELLENT, GOOD, FAIR, POOR
-    │       ├── CreditScoreResult.java                          # Immutable evaluation result
-    │       ├── CreditScoreChecker.java                         # Service contract interface
-    │       ├── CreditScoreServiceStub.java                     # Preserved RED-phase stub code
-    │       └── CreditScoreService.java                         # Full GREEN/REFACTOR implementation
+    │   │   └── Account.java                 # Core Account class from the specification
+    │   ├── credit/                          # Section E: Client Credit Score Check (TDD)
+    │   │   ├── CreditRating.java
+    │   │   ├── CreditScoreResult.java
+    │   │   ├── CreditScoreChecker.java
+    │   │   ├── CreditScoreServiceStub.java
+    │   │   └── CreditScoreService.java
+    │   ├── processor/                       # (Planned) TransactionProcessor (Section B)
+    │   ├── controller/                      # (Planned) ClientController / AccountService (Integration)
+    │   └── mutants/                         # (Planned) Manual mutants M1–M6 (Mutation Testing)
     └── test/java/com/banking/
-        ├── TestRunner.java                                     # JUnit 5 Platform console runner
+        ├── TestRunner.java                  # Lightweight JUnit 5 Platform console runner
+        ├── blackbox/                        # (Planned) Section A JUnit tests
+        ├── whitebox/                        # (Planned) Section B JUnit tests
+        ├── ui/                              # (Planned) Section C Selenium / UI tests
+        ├── state/                           # (Planned) Section D state transition tests
+        ├── mutation/                        # (Planned) Mutation testing JUnit suite
+        ├── integration/                     # (Planned) Controller -> Service integration tests
         └── credit/
-            └── CreditScoreServiceTest.java                     # 33 JUnit 5 TDD test executions
+            └── CreditScoreServiceTest.java  # (Done) Section E TDD JUnit 5 suite (33 tests)
 ```
 
-## Running the Tests
+---
 
-### Option 1: PowerShell Script (No Maven Required)
-```powershell
-powershell -ExecutionPolicy Bypass -File .\run-tests.ps1
-```
+## How to Run the Project
 
-### Option 2: Maven
+### Prerequisites
+- **JDK 21** (installed at `C:\Program Files\Java\jdk-21` or on `PATH`)
+- **JUnit 5.10.2** (resolved automatically via Maven, or loaded from `~/.m2/repository` by `run-tests.ps1`)
+
+### Option 1: Maven (Recommended when Maven is installed)
 ```bash
 mvn test
 ```
 
-## TDD Commit History
-Run `git log --oneline` to view the authentic Red → Green → Refactor progression:
-1. Initial Java 21 + JUnit 5 setup & base `Account` model
-2. **RED:** Stub implementation + failing JUnit 5 test suite (`0/33` passed)
-3. **GREEN:** Full `CreditScoreService` implementation (`33/33` passed)
-4. **DOCS:** Section E TDD Report (Test Plan, Expected Behavior, Test Case Table, TDD Summary)
+### Option 2: PowerShell Script (No Maven Required)
+```powershell
+powershell -ExecutionPolicy Bypass -File .\run-tests.ps1
+```
+
+### Option 3: IDE (IntelliJ IDEA / VS Code / Eclipse)
+1. Open the `Testing_Project` folder as a **Maven project** (`pom.xml`).
+2. Wait for dependencies to sync (Java 21, `junit-jupiter:5.10.2`).
+3. Right-click `src/test/java` (or any individual `*Test.java` class) and select **Run Tests**.
+
+---
+
+## Contribution Guide (For Remaining Sections)
+
+To keep the repository clean and avoid merge conflicts while working in parallel across sections, please follow these conventions:
+
+### 1. Branching Workflow
+- Pull the latest changes before starting:
+  ```bash
+  git pull origin main
+  ```
+- Create a dedicated branch for your section:
+  ```bash
+  git checkout -b section-a-blackbox
+  # Examples: section-b-whitebox, section-c-ui, section-d-state, mutation-testing, integration-testing
+  ```
+- Open a Pull Request into `main` once your tests pass and documentation is complete.
+
+### 2. Where to Place Your Work
+| Section | Source Package (`src/main/java/com/banking/...`) | Test Package (`src/test/java/com/banking/...`) | Documentation (`docs/`) |
+| :--- | :--- | :--- | :--- |
+| **Section A: Black-Box** | `model/` (uses `Account`) | `blackbox/` | `SectionA_BlackBox_Report.md` |
+| **Section B: White-Box** | `processor/` (`TransactionProcessor`) | `whitebox/` | `SectionB_WhiteBox_Report.md` |
+| **Section C: UI Testing** | *(GUI HTML/mockups in `ui/` if added)* | `ui/` | `SectionC_UI_Report.md` |
+| **Section D: State-Based** | `model/` (state transitions) | `state/` | `SectionD_StateBased_Report.md` |
+| **Mutation Testing** | `mutants/` (mutants `M1`–`M6`) | `mutation/` | `Mutation_Testing_Report.md` |
+| **Integration Testing** | `controller/` (`ClientController`, `AccountService`) | `integration/` | `Integration_Testing_Report.md` |
+| **Section E: TDD** *(Done)* | `credit/` | `credit/` | `SectionE_TDD_Report.md` |
+
+### 3. Coding & Testing Guidelines
+- **Do not break shared models:** Keep existing public method signatures in `com.banking.model.Account` intact so other sections' tests continue to pass.
+- **Test naming:** Name test classes `*Test.java` (e.g., `AccountBlackBoxTest.java`) and use `@DisplayName` with clear test case IDs (`BB01`, `WB01`, `ST01`, `M1`, etc.) matching your report tables.
+- **Commit messages:** Use clear, descriptive messages (e.g., `test(section-a): add deposit and withdraw BVA tests`, `docs(section-d): add state transition matrix`).
+- **Verify before pushing:** Make sure all existing and new JUnit 5 tests compile and pass locally before opening a PR.
+
+---
+
+## Completed Sections
+- [x] **Section E — TDD (Client Credit Score Check):** [docs/SectionE_TDD_Report.md](docs/SectionE_TDD_Report.md) (`33/33` JUnit 5 tests passing)
+- [ ] **Section A — Black-Box Testing**
+- [ ] **Section B — White-Box Testing**
+- [ ] **Section C — UI Testing**
+- [ ] **Section D — State-Based Testing**
+- [ ] **Mutation Testing**
+- [ ] **Integration Testing**
