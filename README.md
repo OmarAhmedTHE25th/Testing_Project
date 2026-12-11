@@ -39,8 +39,7 @@ Testing_Project/
     │   ├── model/
     │   │   └── Account.java                 # Core Account class from the specification
     │   ├── credit/                          # Section E: Client Credit Score Check (TDD)
-    │   │   ├── CreditRating.java
-    │   │   ├── CreditScoreResult.java
+    │   │   ├── CreditCheckResult.java
     │   │   ├── CreditScoreChecker.java
     │   │   ├── CreditScoreServiceStub.java
     │   │   └── CreditScoreService.java
@@ -56,7 +55,7 @@ Testing_Project/
         ├── mutation/                        # (Planned) Mutation testing JUnit suite
         ├── integration/                     # (Planned) Controller -> Service integration tests
         └── credit/
-            └── CreditScoreServiceTest.java  # (Done) Section E TDD JUnit 5 suite (33 tests)
+            └── CreditScoreServiceTest.java  # (Done) Section E TDD JUnit 5 suite (29 tests)
 ```
 
 ---
@@ -120,7 +119,7 @@ To keep the repository clean and avoid merge conflicts while working in parallel
 ---
 
 ## Completed Sections
-- [x] **Section E — TDD (Client Credit Score Check):** [docs/SectionE_TDD_Report.md](docs/SectionE_TDD_Report.md) (`33/33` JUnit 5 tests passing)
+- [x] **Section E — TDD (Client Credit Score Check):** [docs/SectionE_TDD_Report.md](docs/SectionE_TDD_Report.md) (`29/29` JUnit 5 tests passing)
 - [ ] **Section A — Black-Box Testing**
 - [ ] **Section B — White-Box Testing**
 - [ ] **Section C — UI Testing**

@@ -1,7 +1,7 @@
 # Section E: Test-Driven Development (TDD) — Client Credit Score Check
 
 **Course:** Software Testing, Validation, and Verification (CSE341 / CSE338 / CSE225)  
-**Feature:** Client Credit Score Check  
+**Feature:** Client Credit Score Check (Official Specification — Sections 4 & 7)  
 **Tech Stack:** Java 21, JUnit 5 (Jupiter 5.10.2)
 
 ---
@@ -9,112 +9,91 @@
 ## 1. Test Plan
 
 ### 1.1 Objective
-Simulate adding a new banking feature — **Client Credit Score Check** — using strict **Test-Driven Development (Red → Green → Refactor)**. All unit tests are designed and executed against a stub implementation *before* any production business logic is written.
+Simulate adding the **"Client Credit Score Check"** feature using strict **Test-Driven Development (Red → Green → Refactor)** against the official functional requirements in Sections 4 and 7. All JUnit 5 test cases are written and executed against a stub implementation *before* implementing the business logic.
 
 ### 1.2 Scope
 - **In Scope:**
-  - Credit score calculation (`calculateCreditScore`) incorporating balance, payment history, existing debt ratio, and `Account` lifecycle state (`Unverified`, `Verified`, `Suspended`, `Closed`).
-  - Score tier classification (`classifyScore`) across standard credit boundaries (`300–850`).
-  - End-to-end client evaluation (`evaluateClient`) producing a `CreditScoreResult` with eligibility and human-readable decision messaging.
-  - Tiered loan eligibility checks (`isEligibleForLoan`) enforcing account status and maximum borrowing limits.
-  - Defensive input validation (`IllegalArgumentException` on null accounts, negative payments/debt, out-of-range scores, or non-positive loan amounts).
+  - Automated credit score verification for high-value withdrawals, high-value transfers, and loan requests via `checkCreditScore(int creditScore, double amount, String accountStatus)` and `evaluateTransaction(int creditScore, double amount, String accountStatus)` (plus `Account` overloads).
+  - Rule 1: Account state guard conditions (`Closed`, `Suspended`, `Unverified`, `null`).
+  - Rule 2: Credit score range validation (`300 <= creditScore <= 850`) and exact `IllegalArgumentException` message.
+  - Rule 3: `$500.00` transaction threshold, `600` credit score threshold for high-value transactions, and exact denial message.
 - **Out of Scope:**
-  - External credit bureau API integration, persistent database storage, and UI screens (covered by other project sections).
+  - GUI pages (`login.html`, `dashboard.html`, `admin.html`), daily `$1,000.00` transfer limit enforcement in `ClientController`, and external credit bureau integrations (covered by other sections).
 
-### 1.3 Testing Strategy & Techniques Applied
-- **Test-First (TDD):** Write failing JUnit 5 tests against `CreditScoreService` stub first (RED), implement production logic to pass all tests (GREEN), then keep the code modular with named constants and helper methods (REFACTOR).
-- **Boundary Value Analysis (BVA):** Exact score clamping (`300`, `850`), rating cutoffs (`299`, `300`, `649`, `650`, `699`, `700`, `749`, `750`, `850`, `851`), and loan tier ceilings (`$10,000`, `$25,000`, `$50,000`).
-- **Equivalence Partitioning (EP):** Debt-to-balance tiers (`0`, `<= 25%`, `25%–50%`, `> 50%`), balance brackets, and valid vs. invalid inputs.
-- **State-Dependent Verification:** Enforcing that `Unverified`, `Suspended`, and `Closed` accounts are denied loans even when their numeric credit score is high.
+### 1.3 Testing Techniques Applied
+- **Test-First (TDD):** Write failing JUnit 5 tests against the stub first (**RED**), implement minimal clean logic to pass all tests (**GREEN**), and keep constants/helpers cleanly structured (**REFACTOR**).
+- **Boundary Value Analysis (BVA):**
+  - Credit score range boundaries: `299`, `300`, `850`, `851`
+  - High-value score threshold boundaries: `599`, `600`
+  - High-value amount threshold boundaries: `0.00`, `500.00`, `500.01`
+- **Equivalence Partitioning & State-Based Guard Checks:**
+  - Account statuses: `Verified`, `Suspended`, `Closed`, `Unverified`, `null`
+  - Amounts: non-positive (`<= 0`), low-to-medium (`0 < amount <= 500.00`), high-value (`amount > 500.00`)
 
 ### 1.4 Entry & Exit Criteria
-- **RED Phase Exit:** All 33 JUnit 5 test executions compile cleanly and fail against the stub (`0 passed, 33 failed`).
-- **GREEN / Final Exit:** All 33 JUnit 5 test executions pass (`33 passed, 0 failed, 0 aborted`).
+- **RED Phase Exit:** All 29 JUnit 5 test executions compile cleanly and fail against the stub (`0 passed, 29 failed`).
+- **GREEN / Final Exit:** All 29 JUnit 5 test executions pass (`29 passed, 0 failed, 0 aborted`).
 
 ---
 
-## 2. Expected Behavior Specification
+## 2. Expected Behavior Specification (Sections 4 & 7)
 
-### 2.1 Score Calculation (`calculateCreditScore`)
-- **Base Score:** `600`
-- **Balance Bonus:**
-  - `balance >= 10,000` → `+100`
-  - `balance >= 5,000` → `+60`
-  - `balance >= 1,000` → `+30`
-  - `balance < 1,000` → `+0`
-- **Payment History:**
-  - `+10` per on-time payment (capped at `+150`)
-  - `-50` per missed payment
-- **Existing Debt Penalty (when `existingDebt > 0`):**
-  - `balance <= 0` or `existingDebt / balance > 0.50` → `-80`
-  - `existingDebt / balance > 0.25` → `-40`
-  - `existingDebt / balance <= 0.25` → `-10`
-- **Account Status Adjustment:**
-  - `"Verified"` → `0`
-  - `"Unverified"` → `-20`
-  - `"Suspended"` → `-100`
-  - `"Closed"` → `-150`
-- **Clamping:** Final score is clamped to `[300, 850]`.
-
-### 2.2 Score Classification (`classifyScore`)
-| Score Range | `CreditRating` | Max Loan Limit (Verified Accounts) |
+### Input Parameters
+| Parameter | Type | Description |
 | :--- | :--- | :--- |
-| `750 – 850` | `EXCELLENT` | `$50,000.00` |
-| `700 – 749` | `GOOD` | `$25,000.00` |
-| `650 – 699` | `FAIR` | `$10,000.00` |
-| `300 – 649` | `POOR` | `$0.00` (Not eligible) |
-| `< 300` or `> 850` | Throws `IllegalArgumentException` | N/A |
+| `creditScore` | `int` | Client's credit bureau score (valid range: `300` to `850` inclusive) |
+| `amount` | `double` | Monetary value of the requested transaction |
+| `accountStatus` | `String` | Current account status (`"Verified"`, `"Suspended"`, `"Closed"`, `"Unverified"`) |
 
-### 2.3 Client Evaluation & Loan Eligibility (`evaluateClient`, `isEligibleForLoan`)
-- Only accounts with status `"Verified"` can be approved for a loan.
-- `"Verified"` accounts require a score `>= 650` (`FAIR` or better) and `requestedAmount <= maxLoanForTier`.
-- Invalid arguments (`account == null`, negative payment counts, negative debt, out-of-range credit score, or `requestedAmount <= 0`) must throw `IllegalArgumentException`.
+### Business Rules & Guard Conditions
+1. **Account State Check:**
+   - If `accountStatus` is `"Closed"` or `"Suspended"` (or `"Unverified"` / `null`), the transaction is rejected immediately (`return false`), regardless of `creditScore`.
+2. **Credit Score Range Validation:**
+   - Valid range: `300 <= creditScore <= 850`.
+   - If `creditScore < 300` or `creditScore > 850`, throws `IllegalArgumentException` with the exact message:
+     > `"Invalid credit score. Score must be between 300 and 850."`
+3. **Threshold & Score Evaluation (for `"Verified"` accounts with `amount > 0`):**
+   - **Low-to-Medium Value (`amount <= $500.00`):** Permitted for any valid credit score (`return true`).
+   - **High-Value (`amount > $500.00`):**
+     - `creditScore >= 600` → Approved (`return true`).
+     - `creditScore < 600` → Rejected (`return false`) with the exact message:
+       > `"Transaction denied: Credit score below 600 threshold for high-value requests."`
 
 ---
 
 ## 3. Structured Test Case Table
 
-| Test ID | Category | Inputs & Preconditions | Expected Output | RED Result | GREEN Result |
+| Test ID | Rule / Category | Inputs (`creditScore`, `amount`, `accountStatus`) | Expected Output | RED Result | GREEN Result |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **TDD-01** | Score Calculation | `Verified`, balance `12000`, `15` on-time, `0` missed, debt `0` | `850` | FAIL (`UnsupportedOperationException`) | PASS (`850`) |
-| **TDD-02** | Score Clamping (Upper) | `Verified`, balance `50000`, `30` on-time, `0` missed, debt `0` | `850` (clamped) | FAIL (`UnsupportedOperationException`) | PASS (`850`) |
-| **TDD-03** | Score Clamping (Lower) | `Closed`, balance `0`, `0` on-time, `10` missed, debt `5000` | `300` (clamped) | FAIL (`UnsupportedOperationException`) | PASS (`300`) |
-| **TDD-04** | Moderate Debt Ratio | `Verified`, balance `5000`, `5` on-time, `0` missed, debt `1500` (30%) | `670` | FAIL (`UnsupportedOperationException`) | PASS (`670`) |
-| **TDD-05** | Low Debt Ratio | `Verified`, balance `4000`, `4` on-time, `0` missed, debt `800` (20%) | `660` | FAIL (`UnsupportedOperationException`) | PASS (`660`) |
-| **TDD-06** | High Debt Ratio | `Verified`, balance `2000`, `2` on-time, `0` missed, debt `1500` (75%) | `570` | FAIL (`UnsupportedOperationException`) | PASS (`570`) |
-| **TDD-07** | Status Penalty | `Suspended`, balance `5000`, `5` on-time, `0` missed, debt `0` | `610` (`-100` penalty) | FAIL (`UnsupportedOperationException`) | PASS (`610`) |
-| **TDD-08** | Status Penalty | `Unverified`, balance `1000`, `0` on-time, `0` missed, debt `0` | `610` (`-20` penalty) | FAIL (`UnsupportedOperationException`) | PASS (`610`) |
-| **TDD-09** | Status Penalty | `Closed`, balance `10000`, `5` on-time, `0` missed, debt `0` | `600` (`-150` penalty) | FAIL (`UnsupportedOperationException`) | PASS (`600`) |
-| **TDD-10** | BVA Classification (8 cases) | Scores: `850, 750, 749, 700, 699, 650, 649, 300` | `EXCELLENT, EXCELLENT, GOOD, GOOD, FAIR, FAIR, POOR, POOR` | FAIL (8/8 failed) | PASS (8/8 passed) |
-| **TDD-11** | Invalid Score (Low) | `classifyScore(299)` | `IllegalArgumentException` | FAIL (wrong exception) | PASS |
-| **TDD-12** | Invalid Score (High) | `classifyScore(851)` | `IllegalArgumentException` | FAIL (wrong exception) | PASS |
-| **TDD-13** | Evaluation (Approved) | `Verified`, balance `6000`, `6` on-time, `0` missed, debt `0` | Score `720`, `GOOD`, `eligible=true`, msg contains `"Approved"` | FAIL | PASS |
-| **TDD-14** | Evaluation (Low Score) | `Verified`, balance `500`, `0` on-time, `1` missed, debt `0` | Score `550`, `POOR`, `eligible=false`, msg contains `"Denied"` | FAIL | PASS |
-| **TDD-15** | State Enforcement | `Suspended`, balance `15000`, `15` on-time, `0` missed, debt `0` | Score `750`, `EXCELLENT`, `eligible=false`, msg contains `"Suspended"` | FAIL | PASS |
-| **TDD-16** | State Enforcement | `Closed`, balance `15000`, `15` on-time, `0` missed, debt `0` | Score `700`, `eligible=false`, msg contains `"Closed"` | FAIL | PASS |
-| **TDD-17** | State Enforcement | `Unverified`, balance `10000`, `10` on-time, `0` missed, debt `0` | Score `780`, `eligible=false`, msg contains `"Unverified"` | FAIL | PASS |
-| **TDD-18** | Loan Limit (EXCELLENT) | `Verified`, score `750`, amounts `50000.0` and `50000.01` | `true`, then `false` | FAIL | PASS |
-| **TDD-19** | Loan Limit (GOOD) | `Verified`, score `720`, amounts `25000.0` and `25001.0` | `true`, then `false` | FAIL | PASS |
-| **TDD-20** | Loan Limit (FAIR) | `Verified`, score `650`, amounts `10000.0` and `10000.01` | `true`, then `false` | FAIL | PASS |
-| **TDD-21** | Loan Limit (POOR) | `Verified`, score `649`, amount `100.0` | `false` | FAIL | PASS |
-| **TDD-22** | Loan State Check | `Suspended`, `Closed`, `Unverified` with score `850`, amount `1000.0` | `false` for all three | FAIL | PASS |
-| **TDD-23** | Validation (Null) | `account = null` in `calculateCreditScore` & `isEligibleForLoan` | `IllegalArgumentException` | FAIL (wrong exception) | PASS |
-| **TDD-24** | Validation (Payments) | `onTime = -1` or `missed = -1` | `IllegalArgumentException` | FAIL (wrong exception) | PASS |
-| **TDD-25** | Validation (Debt) | `existingDebt = -100.0` | `IllegalArgumentException` | FAIL (wrong exception) | PASS |
-| **TDD-26** | Validation (Loan Amt) | `requestedAmount = 0.0` or `-500.0` | `IllegalArgumentException` | FAIL (wrong exception) | PASS |
+| **TDD-01** | Rule 1: Closed State | `(850, 100.00, "Closed")` and `(850, 750.00, "Closed")` | `false` | FAIL (`UnsupportedOperationException`) | PASS (`false`) |
+| **TDD-02** | Rule 1: Suspended State | `(800, 100.00, "Suspended")` and `(800, 750.00, "Suspended")` | `false` | FAIL (`UnsupportedOperationException`) | PASS (`false`) |
+| **TDD-03** | Rule 1: Immediate Reject | `(200, 100.00, "Closed")` and `(900, 100.00, "Suspended")` | `false` (no exception; state checked first) | FAIL (`UnsupportedOperationException`) | PASS (`false`) |
+| **TDD-04** | Rule 1: Unverified / Null | `(750, 200.00, "Unverified")` and `(750, 200.00, null)` | `false` | FAIL (`UnsupportedOperationException`) | PASS (`false`) |
+| **TDD-05** | Rule 2: Score `< 300` (3 cases) | `(-100 / 0 / 299, 200.00, "Verified")` | `IllegalArgumentException("Invalid credit score. Score must be between 300 and 850.")` | FAIL (3/3 wrong exception) | PASS (3/3) |
+| **TDD-06** | Rule 2: Score `> 850` (3 cases) | `(851 / 900 / 1000, 600.00, "Verified")` | `IllegalArgumentException("Invalid credit score. Score must be between 300 and 850.")` | FAIL (3/3 wrong exception) | PASS (3/3) |
+| **TDD-07** | Rule 2: Valid Boundaries | `(300, 100.00, "Verified")` and `(850, 800.00, "Verified")` | Does not throw | FAIL (`UnsupportedOperationException`) | PASS |
+| **TDD-08** | Rule 3A: `<= $500.00` (5 cases) | `(300, 1.00)`, `(300, 500.00)`, `(599, 500.00)`, `(600, 250.00)`, `(850, 500.00)` on `"Verified"` | `true` (approved) | FAIL (5/5) | PASS (5/5) |
+| **TDD-09** | Rule 3A: Non-Positive Amount (3 cases) | `(750, 0.0 / -0.01 / -250.0, "Verified")` | `false` | FAIL (3/3) | PASS (3/3) |
+| **TDD-10** | Rule 3B: `> $500.00`, `score >= 600` (4 cases) | `(600, 500.01)`, `(600, 1000.00)`, `(750, 5000.00)`, `(850, 10000.00)` on `"Verified"` | `true` (approved) | FAIL (4/4) | PASS (4/4) |
+| **TDD-11** | Rule 3B: `> $500.00`, `score < 600` (4 cases) | `(300, 500.01)`, `(500, 750.00)`, `(599, 500.01)`, `(599, 1000.00)` on `"Verified"` | `false` + `"Transaction denied: Credit score below 600 threshold for high-value requests."` | FAIL (4/4) | PASS (4/4) |
+| **TDD-12** | `Account` Integration | `Account("Verified")`, `Account("Suspended")`, `Account("Closed")` | Delegates using `account.getStatus()` | FAIL | PASS |
+| **TDD-13** | Null `Account` Guard | `(750, 200.00, (Account) null)` | `false` | FAIL | PASS |
 
 ---
 
 ## 4. Stub Code vs. Full Implementation
 
-Both the **stub** and the **full implementation** implement the common `CreditScoreChecker` interface so they coexist cleanly in the repository, and the authentic TDD transition is also recorded in the Git commit history:
+Both the **stub** and the **full implementation** implement `CreditScoreChecker` so both can be inspected side-by-side in the repository, while Git history records the true RED → GREEN transition:
 
-- **Interface:** `src/main/java/com/banking/credit/CreditScoreChecker.java`
-- **Stub Code (RED Phase):** `src/main/java/com/banking/credit/CreditScoreServiceStub.java` (and initial commit of `CreditScoreService.java`)
-  - Every method throws `UnsupportedOperationException("Not yet implemented")` so tests compile against the API contract and deterministically fail.
-- **Full Implementation (GREEN / REFACTOR Phase):** `src/main/java/com/banking/credit/CreditScoreService.java`
-  - Implements all scoring, clamping, tier classification, state-based eligibility, loan ceilings, and input validation using clean private helpers (`computeBalanceBonus`, `computePaymentHistoryDelta`, `computeDebtPenalty`, `computeStatusAdjustment`, `clampScore`, `maxLoanAmountFor`).
-- **JUnit 5 Test Suite:** `src/test/java/com/banking/credit/CreditScoreServiceTest.java`
+- **Contract & Result:**
+  - `src/main/java/com/banking/credit/CreditScoreChecker.java`
+  - `src/main/java/com/banking/credit/CreditCheckResult.java`
+- **Stub Code (RED Phase):**
+  - `src/main/java/com/banking/credit/CreditScoreServiceStub.java` (preserved copy of the RED-phase stub; every method throws `UnsupportedOperationException`)
+- **Full Implementation (GREEN Phase):**
+  - `src/main/java/com/banking/credit/CreditScoreService.java`
+- **JUnit 5 Test Suite:**
+  - `src/test/java/com/banking/credit/CreditScoreServiceTest.java`
 
 ---
 
@@ -122,25 +101,27 @@ Both the **stub** and the **full implementation** implement the common `CreditSc
 
 ### RED Phase (Against Stub)
 ```text
-Tests run: 33 | Passed: 0 | Failed: 33 | Aborted: 0
+Tests run: 29 | Passed: 0 | Failed: 29 | Aborted: 0
 ```
-Every test failed with `UnsupportedOperationException: Not yet implemented` (or `AssertionFailedError` where `IllegalArgumentException` was expected instead of `UnsupportedOperationException`).
+All 29 tests compiled cleanly and failed with `UnsupportedOperationException: Not yet implemented` (or `AssertionFailedError` where `IllegalArgumentException` was expected).
 
 ### GREEN Phase (Against Full Implementation)
 ```text
-Tests run: 33 | Passed: 33 | Failed: 0 | Aborted: 0
+Tests run: 29 | Passed: 29 | Failed: 0 | Aborted: 0
 ```
-All 33 JUnit 5 tests passed with zero failures or errors.
+All 29 JUnit 5 tests passed with zero failures or errors.
 
 ---
 
 ## 6. TDD Summary (Narrative Report)
 
 ### Thought Process
-Developing the **Client Credit Score Check** feature with TDD shifted design decisions to the very beginning of the workflow. Before writing a single line of calculation code, we defined the public contract (`CreditScoreChecker`, `CreditRating`, `CreditScoreResult`) and translated business requirements into concrete, executable JUnit 5 specifications. Writing the tests first forced us to resolve ambiguities up front — for instance, deciding what happens when a `Suspended` or `Closed` client still has a high numeric score (`750` or `700`), how debt ratios behave when an account balance is `$0.00` (preventing division-by-zero), and exact boundary cutoffs (`649` vs `650`, `$50,000.00` vs `$50,000.01`).
+Following the exact specification in Sections 4 and 7 made the TDD cycle crisp and objective. Writing the JUnit 5 tests first forced us to encode every guard condition and boundary verbatim before writing production code:
+- Checking **Rule 1 (Account State)** before **Rule 2 (Score Range)** ensures that `Closed` and `Suspended` accounts are rejected immediately regardless of credit score, as explicitly specified.
+- Testing exact exception and denial strings (`"Invalid credit score. Score must be between 300 and 850."` and `"Transaction denied: Credit score below 600 threshold for high-value requests."`) prevents subtle wording mismatches.
+- Boundary tests at `299 / 300`, `599 / 600`, `850 / 851`, and `$500.00 / $500.01` eliminate off-by-one defects (`<` vs `<=`).
 
 ### Key Learning Points
-1. **Tests as Executable Specifications:** Writing tests before code made the expected behavior unambiguous and prevented over-engineering.
-2. **Immediate Feedback on Edge Cases:** Parameterized boundary tests (`@CsvSource`) and defensive validation tests ensured every boundary and invalid input path was explicitly handled before implementation was declared complete.
-3. **Safe Refactoring:** Once the test suite turned green (`33/33`), decomposing the scoring logic into small, cohesive private helper methods with named constants was low-risk because any regression would be caught immediately by re-running the JUnit suite.
-4. **State Integration:** Integrating the new feature with the existing `Account` model ensured that banking lifecycle rules (`Unverified`, `Verified`, `Suspended`, `Closed`) remained consistent across the system.
+1. **Specification-Driven Tests Prevent Drift:** Translating exact business rules and error strings into `@ParameterizedTest` cases guarantees 100% alignment with requirements.
+2. **Guard Condition Ordering Matters:** Explicitly testing a `Closed`/`Suspended` account with an out-of-range score verifies that Rule 1 short-circuits before Rule 2.
+3. **Clean Separation of Concerns:** Returning `CreditCheckResult` from `evaluateTransaction(...)` and delegating `checkCreditScore(...)` to it avoids duplicated logic while supporting both boolean callers and UI notification callers.
