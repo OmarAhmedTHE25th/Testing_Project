@@ -13,7 +13,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Section E (TDD): Unit test suite for "Client Credit Score Check".
- *
  * Written BEFORE implementation against the exact specification in Sections 4 & 7:
  *  1. Account State Check: Closed, Suspended, or Unverified -> reject immediately (return false), regardless of credit score.
  *  2. Credit Score Range Validation: Must be in [300, 850] inclusive; otherwise throw IllegalArgumentException
@@ -119,7 +118,7 @@ class CreditScoreServiceTest {
         })
         void lowToMediumTransactionsApprovedForAnyValidScore(int score, double amount) {
             CreditCheckResult result = service.evaluateTransaction(score, amount, "Verified");
-            assertTrue(result.isApproved());
+            assertTrue(result.approved());
             assertTrue(service.checkCreditScore(score, amount, "Verified"));
         }
 
@@ -143,7 +142,7 @@ class CreditScoreServiceTest {
         })
         void highValueApprovedWhenScoreAtLeast600(int score, double amount) {
             CreditCheckResult result = service.evaluateTransaction(score, amount, "Verified");
-            assertTrue(result.isApproved());
+            assertTrue(result.approved());
             assertTrue(service.checkCreditScore(score, amount, "Verified"));
         }
 
@@ -156,8 +155,8 @@ class CreditScoreServiceTest {
         })
         void highValueDeniedWhenScoreBelow600WithExactMessage(int score, double amount) {
             CreditCheckResult result = service.evaluateTransaction(score, amount, "Verified");
-            assertFalse(result.isApproved());
-            assertEquals(EXPECTED_LOW_SCORE_DENIAL_MSG, result.getMessage());
+            assertFalse(result.approved());
+            assertEquals(EXPECTED_LOW_SCORE_DENIAL_MSG, result.message());
             assertFalse(service.checkCreditScore(score, amount, "Verified"));
         }
     }
@@ -184,7 +183,7 @@ class CreditScoreServiceTest {
         void nullAccountIsRejected() {
             assertFalse(service.checkCreditScore(750, 200.00, (Account) null));
             CreditCheckResult result = service.evaluateTransaction(750, 200.00, (Account) null);
-            assertFalse(result.isApproved());
+            assertFalse(result.approved());
         }
     }
 }

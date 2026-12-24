@@ -4,7 +4,6 @@ import com.banking.model.Account;
 
 /**
  * Full implementation of the "Client Credit Score Check" feature (Section E - TDD GREEN phase).
- *
  * Implements the exact business rules and guard conditions from Sections 4 & 7:
  *  1. Account State Check:
  *     If accountStatus is "Closed" or "Suspended" (or any non-"Verified" state),
@@ -33,7 +32,7 @@ public class CreditScoreService implements CreditScoreChecker {
 
     @Override
     public boolean checkCreditScore(int creditScore, double amount, String accountStatus) {
-        return evaluateTransaction(creditScore, amount, accountStatus).isApproved();
+        return evaluateTransaction(creditScore, amount, accountStatus).approved();
     }
 
     @Override
@@ -71,7 +70,7 @@ public class CreditScoreService implements CreditScoreChecker {
 
     @Override
     public boolean checkCreditScore(int creditScore, double amount, Account account) {
-        return evaluateTransaction(creditScore, amount, account).isApproved();
+        return evaluateTransaction(creditScore, amount, account).approved();
     }
 
     @Override

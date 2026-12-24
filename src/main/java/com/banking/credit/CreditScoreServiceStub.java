@@ -4,7 +4,6 @@ import com.banking.model.Account;
 
 /**
  * Preserved TDD RED-Phase Stub for "Client Credit Score Check" (Section E).
- *
  * Intentionally unimplemented so that all TDD unit tests fail before the
  * full implementation is written in CreditScoreService.
  */

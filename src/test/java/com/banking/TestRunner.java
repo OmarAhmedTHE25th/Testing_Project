@@ -47,7 +47,6 @@ public class TestRunner {
         launcher.execute(request);
 
         TestExecutionSummary summary = summaryListener.getSummary();
-        System.out.println("--------------------------------------------------");
         System.out.printf("Tests run: %d | Passed: %d | Failed: %d | Aborted: %d%n",
                 summary.getTestsStartedCount(),
                 summary.getTestsSucceededCount(),
