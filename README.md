@@ -11,7 +11,7 @@ This repository contains the test suites, supporting Java modules, and testing d
 - Account lifecycle states (`Unverified` → `Verified` → `Suspended` → `Closed`, plus `Appeal` from `Suspended` → `Verified`)
 - End-to-end testing methodologies:
   - **Section A:** Black-Box Testing (Equivalence Partitioning & Boundary Value Analysis)
-  - **Section B:** White-Box Testing (Control Flow Graphs, decision/branch coverage)
+  - **Section B:** White-Box Testing (Control Flow Graphs, basis paths, decision/branch coverage) *(implemented)*
   - **Section C:** UI Testing (input validation, state-dependent controls, Selenium/manual checklists) *(implemented)*
   - **Section D:** State-Based Testing (state transition matrix & illegal transition checks)
   - **Mutation Testing:** Manual mutants (M1–M6), mutant killing, and mutation score calculation
@@ -29,12 +29,17 @@ Testing_Project/
 ├── README.md                                # Project overview, structure & contribution guide
 ├── docs/                                    # Reports, test case tables, CFGs, matrices & summaries
 │   ├── SectionA_BlackBox_Report.md          # (Done) EP & BVA tables, GUI test cases & defects
-│   ├── SectionB_WhiteBox_Report.md          # (Planned) CFGs & branch coverage
 │   ├── SectionC_UI_Report.md                # (Done) GUI test cases and Selenium automation
 │   ├── SectionD_StateBased_Report.md        # (Done) Matrices, scenarios, bugs & execution results
 │   ├── Mutation_Testing_Report.md           # (Planned) Mutants M1–M6 & mutation score
 │   ├── Integration_Testing_Report.md        # (Done) Controller -> Service -> Account flows
 │   └── SectionE_TDD_Report.md               # (Done) Test plan, expected behavior, cases & summary
+├── results/
+│   └── whitebox/                            # Section B CFG, analysis, and JaCoCo coverage artifacts
+│       ├── README.md                         # CFG, basis paths, test results & coverage summary
+│       ├── cfg.png / cfg.svg / cfg.dot / cfg.mmd # Control Flow Graph exports
+│       ├── TransactionProcessorWhiteBoxTest.java # Copy of the Section B test suite
+│       └── coverage/                         # JaCoCo HTML, CSV & XML reports
 ├── ui/                                      # Banking GUI mockup pages
 │   ├── login.html                           # Login and role selection
 │   ├── dashboard.html                       # Client transactions and account states
@@ -48,18 +53,18 @@ Testing_Project/
     │   │   ├── CreditScoreChecker.java
     │   │   ├── CreditScoreServiceStub.java
     │   │   └── CreditScoreService.java
-    │   ├── processor/                       # (Planned) TransactionProcessor (Section B)
+    │   ├── processor/                       # (Planned) Production transaction processor
     │   ├── controller/                      # (Done) ClientController / AccountService (Integration)
     │   └── mutants/                         # (Planned) Manual mutants M1–M6 (Mutation Testing)
     └── test/java/
-        ├── banking/                         # Section D tests for the supplied code package
+        ├── banking/                         # Section B and D tests for the supplied code package
         │   ├── BankingSystemCodePackage.java 
         │   ├── AccountOperationStateMatrixTest.java
-        │   └── BankingSystemStateTransitionTest.java
+        │   ├── BankingSystemStateTransitionTest.java
+        │   └── TransactionProcessorWhiteBoxTest.java # Section B CFG, basis-path & boundary tests
         └── com/banking/
             ├── TestRunner.java              # Lightweight JUnit 5 Platform console runner
             ├── blackbox/                    # (Done) Section A JUnit tests (AccountBlackBoxTest, GuiBlackBoxTest)
-            ├── whitebox/                    # (Planned) Section B JUnit tests
             ├── ui/                          # (Done) Section C Selenium GUI tests
             │   └── test_gui.py
             ├── mutation/                    # (Planned) Mutation testing JUnit suite
@@ -82,6 +87,11 @@ Testing_Project/
 ```bash
 mvn test
 ```
+Run only the Section B white-box suite:
+```bash
+mvn test -Dtest=TransactionProcessorWhiteBoxTest
+```
+Its CFG, test analysis, and JaCoCo coverage artifacts are documented in [results/whitebox/README.md](results/whitebox/README.md).
 
 ### Option 2: PowerShell Script (No Maven Required)
 ```powershell
@@ -107,7 +117,7 @@ To keep the repository clean and avoid merge conflicts while working in parallel
 - Create a dedicated branch for your section:
   ```bash
   git checkout -b section-a-blackbox
-  # Examples: section-b-whitebox, section-c-ui, section-d-state, mutation-testing, integration-testing
+  # Examples: section-c-ui, section-d-state, mutation-testing, integration-testing
   ```
 - Open a Pull Request into `main` once your tests pass and documentation is complete.
 
@@ -115,7 +125,7 @@ To keep the repository clean and avoid merge conflicts while working in parallel
 | Section | Source Package (`src/main/java/com/banking/...`) | Test Package (`src/test/java/com/banking/...`) | Documentation (`docs/`) |
 | :--- | :--- | :--- | :--- |
 | **Section A: Black-Box** | `model/` (uses `Account`) | `blackbox/` | `SectionA_BlackBox_Report.md` |
-| **Section B: White-Box** | `processor/` (`TransactionProcessor`) | `whitebox/` | `SectionB_WhiteBox_Report.md` |
+| **Section B: White-Box** *(Done)* | Supplied test-scope code (`banking/BankingSystemCodePackage.java`) | `banking/TransactionProcessorWhiteBoxTest.java` | `results/whitebox/README.md` |
 | **Section C: UI/GUI Testing** *(Done)* | `ui/` (`login.html`, `dashboard.html`, `admin.html`) | `ui/test_gui.py` | `SectionC_UI_Report.md` |
 | **Section D: State-Based** | Supplied package (test-scope copy only) | `src/test/java/banking/` | `SectionD_StateBased_Report.md` |
 | **Mutation Testing** | `mutants/` (mutants `M1`–`M6`) | `mutation/` | `Mutation_Testing_Report.md` |
@@ -133,7 +143,7 @@ To keep the repository clean and avoid merge conflicts while working in parallel
 ## Completed Sections
 - [x] **Section E — TDD (Client Credit Score Check):** [docs/SectionE_TDD_Report.md](docs/SectionE_TDD_Report.md) (`29/29` JUnit 5 tests passing)
 - [x] **Section A — Black-Box Testing:** [docs/SectionA_BlackBox_Report.md](docs/SectionA_BlackBox_Report.md) (113 JUnit 5 cases; 16 fail because of 9 documented defects)
-- [ ] **Section B — White-Box Testing**
+- [x] **Section B — White-Box Testing:** [results/whitebox/README.md](results/whitebox/README.md) (19 tests; basis paths and boundary cases; 100% instruction, branch, line, and complexity coverage for `validateTransactionMetrics`)
 - [x] **Section C — UI/GUI Testing:** [docs/SectionC_UI_Report.md](docs/SectionC_UI_Report.md)
 - [x] **Section D — State-Based Testing:** [docs/SectionD_StateBased_Report.md](docs/SectionD_StateBased_Report.md) (40 focused tests; six specification mismatches remain failing)
 - [ ] **Mutation Testing**
