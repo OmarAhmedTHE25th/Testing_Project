@@ -1,0 +1,61 @@
+digraph ValidateTransactionMetricsCFG {
+    rankdir=TB;
+    fontname="Helvetica";
+    fontsize=12;
+    labelloc="t";
+    label="Control Flow Graph — TransactionProcessor.validateTransactionMetrics\nN = 13, E = 18, D = 6, P = 1  =>  V(G) = E - N + 2P = D + 1 = R = 7";
+    nodesep=0.65;
+    ranksep=0.55;
+
+    node [fontname="Helvetica", fontsize=10, penwidth=1.3];
+    edge [fontname="Helvetica", fontsize=9, penwidth=1.2];
+
+    N1  [label="N1: ENTRY\nvalidateTransactionMetrics(amount, balance, status, creditScore)", shape=oval, style=filled, fillcolor="#E8EEF5"];
+
+    N2  [label="N2 (D1, L181)\nstatus.equals(\"Closed\")?", shape=diamond, style=filled, fillcolor="#FFF8DC", group="spine"];
+    N3  [label="N3 (L182)\nreturn false", shape=box, style="rounded,filled", fillcolor="#FADBD8"];
+
+    N4  [label="N4 (D2, L184)\namount <= 0?", shape=diamond, style=filled, fillcolor="#FFF8DC", group="spine"];
+    N5  [label="N5 (L185)\nreturn false", shape=box, style="rounded,filled", fillcolor="#FADBD8"];
+
+    N6  [label="N6 (D3, L187a)\nstatus.equals(\"Suspended\")?", shape=diamond, style=filled, fillcolor="#FFF8DC", group="spine"];
+    N7  [label="N7 (D4, L187b)\namount > 100.0?", shape=diamond, style=filled, fillcolor="#FFF8DC", group="spine"];
+    N8  [label="N8 (L188)\nreturn false", shape=box, style="rounded,filled", fillcolor="#FADBD8"];
+
+    N9  [label="N9 (D5, L190a)\ncreditScore < 600?", shape=diamond, style=filled, fillcolor="#FFF8DC", group="spine"];
+    N10 [label="N10 (D6, L190b)\namount > 500.0?", shape=diamond, style=filled, fillcolor="#FFF8DC", group="spine"];
+    N11 [label="N11 (L191)\nreturn false", shape=box, style="rounded,filled", fillcolor="#FADBD8"];
+
+    N12 [label="N12 (L193)\nreturn true", shape=box, style="rounded,filled", fillcolor="#D4EFDF", group="spine"];
+    N13 [label="N13: EXIT", shape=oval, style=filled, fillcolor="#E8EEF5", peripheries=2];
+
+    { rank=same; N2; N3; }
+    { rank=same; N4; N5; }
+    { rank=same; N7; N8; }
+    { rank=same; N10; N11; }
+
+    N1  -> N2  [label=" e1", weight=10];
+    N2  -> N3  [label=" e2 [T / B1]", color="#C0392B", fontcolor="#C0392B"];
+    N2  -> N4  [label=" e3 [F / B2]", color="#1F618D", fontcolor="#1F618D", weight=10];
+    N3  -> N13 [label=" e4", color="#7F8C8D"];
+
+    N4  -> N5  [label=" e5 [T / B3]", color="#C0392B", fontcolor="#C0392B"];
+    N4  -> N6  [label=" e6 [F / B4]", color="#1F618D", fontcolor="#1F618D", weight=10];
+    N5  -> N13 [label=" e7", color="#7F8C8D"];
+
+    N6:w -> N9:w   [label=" e9 [F / B6]\n(short-circuit) ", color="#1F618D", fontcolor="#1F618D"];
+    N6   -> N7     [label=" e8 [T / B5]", color="#C0392B", fontcolor="#C0392B", weight=10];
+
+    N7  -> N8  [label=" e10 [T / B7]", color="#C0392B", fontcolor="#C0392B"];
+    N7  -> N9  [label=" e11 [F / B8]", color="#1F618D", fontcolor="#1F618D", weight=10];
+    N8  -> N13 [label=" e12", color="#7F8C8D"];
+
+    N9:w -> N12:w [label=" e14 [F / B10]\n(short-circuit) ", color="#1E8449", fontcolor="#1E8449"];
+    N9   -> N10   [label=" e13 [T / B9]", color="#C0392B", fontcolor="#C0392B", weight=10];
+
+    N10 -> N11 [label=" e15 [T / B11]", color="#C0392B", fontcolor="#C0392B"];
+    N10 -> N12 [label=" e16 [F / B12]", color="#1E8449", fontcolor="#1E8449", weight=10];
+    N11 -> N13 [label=" e17", color="#7F8C8D"];
+
+    N12 -> N13 [label=" e18", color="#1E8449", weight=5];
+}
