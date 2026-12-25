@@ -1,0 +1,11 @@
+--- a/src/main/java/com/banking/credit/CreditScoreService.java
++++ b/src/main/java/com/banking/credit/CreditScoreService.java
+@@ -57,7 +57,7 @@
+         }
+ 
+         // 3. Threshold & Score Evaluation
+-        if (amount <= HIGH_VALUE_THRESHOLD) {
++        if (amount < HIGH_VALUE_THRESHOLD) {
+             return new CreditCheckResult(true, "Transaction approved.");
+         }
+ 

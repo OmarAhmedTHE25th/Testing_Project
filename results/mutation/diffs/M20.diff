@@ -1,0 +1,11 @@
+--- a/src/main/java/com/banking/credit/CreditScoreService.java
++++ b/src/main/java/com/banking/credit/CreditScoreService.java
+@@ -82,7 +82,7 @@
+     }
+ 
+     private void validateCreditScore(int creditScore) {
+-        if (creditScore < MIN_CREDIT_SCORE || creditScore > MAX_CREDIT_SCORE) {
++        if (creditScore <= MIN_CREDIT_SCORE || creditScore > MAX_CREDIT_SCORE) {
+             throw new IllegalArgumentException(INVALID_SCORE_MESSAGE);
+         }
+     }

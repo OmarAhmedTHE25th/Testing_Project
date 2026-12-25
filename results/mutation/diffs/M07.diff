@@ -1,0 +1,11 @@
+--- a/src/main/java/com/banking/controller/AccountService.java
++++ b/src/main/java/com/banking/controller/AccountService.java
+@@ -12,7 +12,7 @@
+     }
+ 
+     public boolean withdraw(Account account, double amount) {
+-        if (account == null || amount <= 0) return false;
++        if (account == null || amount < 0) return false;
+         return account.withdraw(amount);
+     }
+ 

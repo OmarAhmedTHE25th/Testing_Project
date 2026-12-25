@@ -1,0 +1,11 @@
+--- a/src/main/java/com/banking/model/Account.java
++++ b/src/main/java/com/banking/model/Account.java
+@@ -27,7 +27,7 @@
+         if (amount > balance) {
+             return false;
+         }
+-        balance -= amount;
++        balance += amount;
+         return true;
+     }
+ 

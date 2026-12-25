@@ -1,0 +1,10 @@
+--- a/src/main/java/com/banking/controller/AccountService.java
++++ b/src/main/java/com/banking/controller/AccountService.java
+@@ -31,6 +31,6 @@
+     }
+ 
+     public double getDailyTransferred() {
+-        return dailyTransferred;
++        return 0.0;
+     }
+ }

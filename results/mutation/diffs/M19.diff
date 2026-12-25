@@ -1,0 +1,11 @@
+--- a/src/main/java/com/banking/credit/CreditScoreService.java
++++ b/src/main/java/com/banking/credit/CreditScoreService.java
+@@ -61,7 +61,7 @@
+             return new CreditCheckResult(true, "Transaction approved.");
+         }
+ 
+-        if (creditScore >= HIGH_VALUE_MIN_SCORE) {
++        if (creditScore > HIGH_VALUE_MIN_SCORE) {
+             return new CreditCheckResult(true, "High-value transaction approved.");
+         }
+ 

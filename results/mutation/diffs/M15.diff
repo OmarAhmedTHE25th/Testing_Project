@@ -1,0 +1,11 @@
+--- a/src/main/java/com/banking/controller/ClientController.java
++++ b/src/main/java/com/banking/controller/ClientController.java
+@@ -14,7 +14,7 @@
+ 
+     public String handleDeposit(Account account, double amount) {
+         boolean success = accountService.deposit(account, amount);
+-        return success ? "Deposit successful" : "Deposit failed";
++        return !success ? "Deposit successful" : "Deposit failed";
+     }
+ 
+     public String handleWithdraw(Account account, double amount) {
