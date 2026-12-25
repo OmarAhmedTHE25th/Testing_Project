@@ -1,150 +1,123 @@
-# Banking System — Software Testing, Validation & Verification
+# Banking System - Software Testing and Validation
 
-Term project for **Software Testing, Validation, and Verification (CSE341 / CSE338 / CSE225)** — *Designing and Executing Tests for a Banking System* (Java 21 + JUnit 5).
+Java 21 / JUnit 5 implementation of the Software Testing, Validation, and Verification term project. The repository combines a small banking application with black-box, white-box, UI, state-based, integration, mutation, and TDD test activities.
 
-## About the Project
+## Test Coverage
 
-This repository contains the test suites, supporting Java modules, and testing documentation for a simplified banking system covering:
+| Section | Deliverable | Status |
+| --- | --- | --- |
+| Section A - Black-box testing | Equivalence partitioning, boundary value analysis, and GUI tests | [Report](docs/SectionA_BlackBox_Report.md) |
+| Section B - White-box testing | Basis paths and JaCoCo coverage for `validateTransactionMetrics` | [Report](results/whitebox/README.md) |
+| Section C - UI testing | Static GUI test cases and Selenium automation | [Report](docs/SectionC_UI_Report.md) |
+| Section D - State-based testing | Operation and account lifecycle state matrices | [Report](docs/SectionD_StateBased_Report.md) |
+| Section E - TDD | Client credit score verification | [Report](docs/SectionE_TDD_Report.md) |
+| Integration testing | `ClientController` -> `AccountService` -> `Account` | [Report](docs/Integration_Testing_Report.md) |
+| Mutation testing | 21 controlled mutants and mutation-kill tests | [Report](results/mutation/README.md) |
 
-- Client onboarding and profile management
-- Account transactions (deposit, withdrawal, transfer)
-- Account lifecycle states (`Unverified` → `Verified` → `Suspended` → `Closed`, plus `Appeal` from `Suspended` → `Verified`)
-- End-to-end testing methodologies:
-  - **Section A:** Black-Box Testing (Equivalence Partitioning & Boundary Value Analysis)
-  - **Section B:** White-Box Testing (Control Flow Graphs, basis paths, decision/branch coverage) *(implemented)*
-  - **Section C:** UI Testing (input validation, state-dependent controls, Selenium/manual checklists) *(implemented)*
-  - **Section D:** State-Based Testing (state transition matrix & illegal transition checks)
-  - **Mutation Testing:** Manual mutants (M1–M6), mutant killing, and mutation score calculation
-  - **Integration Testing:** GUI → Controller → Service/Account flows *(implemented)*
-  - **Section E:** Test-Driven Development (TDD) for the *Client Credit Score Check* feature *(implemented)*
+## Key Results
 
----
+- **Black-box:** 113 test cases; 97 pass and 16 intentionally expose 9 documented defects.
+- **White-box:** 19 tests pass; `validateTransactionMetrics` reaches 100% instruction, branch, line, and complexity coverage.
+- **State-based:** 40 focused tests; 6 known specification mismatches remain failing.
+- **TDD:** 29/29 credit score tests pass.
+- **Integration:** 8/8 controller-service-account scenarios pass.
+- **Mutation:** 21 mutants injected; 20 non-equivalent mutants killed and 1 equivalent mutant excluded, for a 100% mutation score.
 
-## Repository Structure
+## Repository Layout
 
 ```text
 Testing_Project/
-├── pom.xml                                  # Maven build config (Java 21, JUnit 5.10.2)
-├── run-tests.ps1                            # PowerShell JUnit 5 test runner (no Maven needed)
-├── README.md                                # Project overview, structure & contribution guide
-├── docs/                                    # Reports, test case tables, CFGs, matrices & summaries
-│   ├── SectionA_BlackBox_Report.md          # (Done) EP & BVA tables, GUI test cases & defects
-│   ├── SectionC_UI_Report.md                # (Done) GUI test cases and Selenium automation
-│   ├── SectionD_StateBased_Report.md        # (Done) Matrices, scenarios, bugs & execution results
-│   ├── Mutation_Testing_Report.md           # (Planned) Mutants M1–M6 & mutation score
-│   ├── Integration_Testing_Report.md        # (Done) Controller -> Service -> Account flows
-│   └── SectionE_TDD_Report.md               # (Done) Test plan, expected behavior, cases & summary
-├── results/
-│   └── whitebox/                            # Section B CFG, analysis, and JaCoCo coverage artifacts
-│       ├── README.md                         # CFG, basis paths, test results & coverage summary
-│       ├── cfg.png / cfg.svg / cfg.dot / cfg.mmd # Control Flow Graph exports
-│       ├── TransactionProcessorWhiteBoxTest.java # Copy of the Section B test suite
-│       └── coverage/                         # JaCoCo HTML, CSV & XML reports
-├── ui/                                      # Banking GUI mockup pages
-│   ├── login.html                           # Login and role selection
-│   ├── dashboard.html                       # Client transactions and account states
-│   └── admin.html                           # Account transitions and audit log
-└── src/
-    ├── main/java/com/banking/
-    │   ├── model/
-    │   │   └── Account.java                 # Core Account class from the specification
-    │   ├── credit/                          # Section E: Client Credit Score Check (TDD)
-    │   │   ├── CreditCheckResult.java
-    │   │   ├── CreditScoreChecker.java
-    │   │   ├── CreditScoreServiceStub.java
-    │   │   └── CreditScoreService.java
-    │   ├── processor/                       # (Planned) Production transaction processor
-    │   ├── controller/                      # (Done) ClientController / AccountService (Integration)
-    │   └── mutants/                         # (Planned) Manual mutants M1–M6 (Mutation Testing)
-    └── test/java/
-        ├── banking/                         # Section B and D tests for the supplied code package
-        │   ├── BankingSystemCodePackage.java 
-        │   ├── AccountOperationStateMatrixTest.java
-        │   ├── BankingSystemStateTransitionTest.java
-        │   └── TransactionProcessorWhiteBoxTest.java # Section B CFG, basis-path & boundary tests
-        └── com/banking/
-            ├── TestRunner.java              # Lightweight JUnit 5 Platform console runner
-            ├── blackbox/                    # (Done) Section A JUnit tests (AccountBlackBoxTest, GuiBlackBoxTest)
-            ├── ui/                          # (Done) Section C Selenium GUI tests
-            │   └── test_gui.py
-            ├── mutation/                    # (Planned) Mutation testing JUnit suite
-            ├── integration/                 # (Done) Controller -> Service integration tests
-            │   └── BankingIntegrationTest.java
-            └── credit/
-                └── CreditScoreServiceTest.java # (Done) Section E TDD JUnit 5 suite (29 tests)
+├── pom.xml
+├── run-tests.ps1
+├── README.md
+├── BankingSystemCodePackage.java
+├── docs/
+│   ├── SectionA_BlackBox_Report.md
+│   ├── SectionC_UI_Report.md
+│   ├── SectionD_StateBased_Report.md
+│   ├── SectionE_TDD_Report.md
+│   └── Integration_Testing_Report.md
+├── src/
+│   ├── main/java/com/banking/
+│   │   ├── controller/
+│   │   ├── credit/
+│   │   └── model/
+│   └── test/java/
+│       ├── banking/
+│       └── com/banking/
+├── ui/
+│   ├── login.html
+│   ├── dashboard.html
+│   └── admin.html
+└── results/
+    ├── whitebox/
+    └── mutation/
 ```
 
----
+## Prerequisites
 
-## How to Run the Project
+- JDK 21
+- Maven 3.9+ for the complete Maven test suite
+- Google Chrome for Selenium GUI tests
 
-### Prerequisites
-- **JDK 21** (installed at `C:\Program Files\Java\jdk-21` or on `PATH`)
-- **JUnit 5.10.2** (resolved automatically via Maven, or loaded from `~/.m2/repository` by `run-tests.ps1`)
-- **Google Chrome** for `GuiBlackBoxTest` (Selenium is resolved by Maven; `run-tests.ps1` skips this class)
+The repository also provides a PowerShell runner that uses locally cached JUnit 5 jars and does not require Maven.
 
-### Option 1: Maven (Recommended when Maven is installed)
-```bash
+## Run the Tests
+
+Run the complete Maven suite:
+
+```powershell
 mvn test
 ```
-Run only the Section B white-box suite:
-```bash
-mvn test -Dtest=TransactionProcessorWhiteBoxTest
-```
-Its CFG, test analysis, and JaCoCo coverage artifacts are documented in [results/whitebox/README.md](results/whitebox/README.md).
 
-### Option 2: PowerShell Script (No Maven Required)
+Run one test class:
+
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\run-tests.ps1
+mvn test -Dtest=CreditScoreServiceTest
+mvn test -Dtest=TransactionProcessorWhiteBoxTest
+mvn test -Dtest=BankingIntegrationTest
 ```
 
-### Option 3: IDE (IntelliJ IDEA / VS Code / Eclipse)
-1. Open the `Testing_Project` folder as a **Maven project** (`pom.xml`).
-2. Wait for dependencies to sync (Java 21, `junit-jupiter:5.10.2`).
-3. Right-click `src/test/java` (or any individual `*Test.java` class) and select **Run Tests**.
+Run the white-box suite and generate JaCoCo artifacts:
 
----
+```powershell
+mvn clean test -Dtest=TransactionProcessorWhiteBoxTest
+```
 
-## Contribution Guide (For Remaining Sections)
+Run the JUnit suites from Windows PowerShell without Maven:
 
-To keep the repository clean and avoid merge conflicts while working in parallel across sections, please follow these conventions:
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\run-tests.ps1
+```
 
-### 1. Branching Workflow
-- Pull the latest changes before starting:
-  ```bash
-  git pull origin main
-  ```
-- Create a dedicated branch for your section:
-  ```bash
-  git checkout -b section-a-blackbox
-  # Examples: section-c-ui, section-d-state, mutation-testing, integration-testing
-  ```
-- Open a Pull Request into `main` once your tests pass and documentation is complete.
+The PowerShell runner excludes `GuiBlackBoxTest`, which requires Selenium dependencies resolved by Maven.
 
-### 2. Where to Place Your Work
-| Section | Source Package (`src/main/java/com/banking/...`) | Test Package (`src/test/java/com/banking/...`) | Documentation (`docs/`) |
-| :--- | :--- | :--- | :--- |
-| **Section A: Black-Box** | `model/` (uses `Account`) | `blackbox/` | `SectionA_BlackBox_Report.md` |
-| **Section B: White-Box** *(Done)* | Supplied test-scope code (`banking/BankingSystemCodePackage.java`) | `banking/TransactionProcessorWhiteBoxTest.java` | `results/whitebox/README.md` |
-| **Section C: UI/GUI Testing** *(Done)* | `ui/` (`login.html`, `dashboard.html`, `admin.html`) | `ui/test_gui.py` | `SectionC_UI_Report.md` |
-| **Section D: State-Based** | Supplied package (test-scope copy only) | `src/test/java/banking/` | `SectionD_StateBased_Report.md` |
-| **Mutation Testing** | `mutants/` (mutants `M1`–`M6`) | `mutation/` | `Mutation_Testing_Report.md` |
-| **Integration Testing** *(Done)* | `controller/` (`ClientController`, `AccountService`) | `integration/` | `Integration_Testing_Report.md` |
-| **Section E: TDD** *(Done)* | `credit/` | `credit/` | `SectionE_TDD_Report.md` |
+## Reproduce Mutation Testing
 
-### 3. Coding & Testing Guidelines
-- **Do not break shared models:** Keep existing public method signatures in `com.banking.model.Account` intact so other sections' tests continue to pass.
-- **Test naming:** Name test classes `*Test.java` (e.g., `AccountBlackBoxTest.java`) and use `@DisplayName` with clear test case IDs (`BB01`, `WB01`, `ST01`, `M1`, etc.) matching your report tables.
-- **Commit messages:** Use clear, descriptive messages (e.g., `test(section-a): add deposit and withdraw BVA tests`, `docs(section-d): add state transition matrix`).
-- **Verify before pushing:** Make sure all existing and new JUnit 5 tests compile and pass locally before opening a PR.
+The mutation harness injects one mutant at a time, runs the suite, records the killing tests, restores the source file, and verifies the original SHA-256 checksum.
 
----
+```powershell
+python results/mutation/run_mutations.py --tag final
+```
 
-## Completed Sections
-- [x] **Section E — TDD (Client Credit Score Check):** [docs/SectionE_TDD_Report.md](docs/SectionE_TDD_Report.md) (`29/29` JUnit 5 tests passing)
-- [x] **Section A — Black-Box Testing:** [docs/SectionA_BlackBox_Report.md](docs/SectionA_BlackBox_Report.md) (113 JUnit 5 cases; 16 fail because of 9 documented defects)
-- [x] **Section B — White-Box Testing:** [results/whitebox/README.md](results/whitebox/README.md) (19 tests; basis paths and boundary cases; 100% instruction, branch, line, and complexity coverage for `validateTransactionMetrics`)
-- [x] **Section C — UI/GUI Testing:** [docs/SectionC_UI_Report.md](docs/SectionC_UI_Report.md)
-- [x] **Section D — State-Based Testing:** [docs/SectionD_StateBased_Report.md](docs/SectionD_StateBased_Report.md) (40 focused tests; six specification mismatches remain failing)
-- [ ] **Mutation Testing**
-- [x] **Integration Testing:** [docs/Integration_Testing_Report.md](docs/Integration_Testing_Report.md)
+To rerun the JUnit suite including the targeted mutation-kill tests:
+
+```powershell
+mvn test -Dtest="com.banking.**.*Test,TransactionProcessorWhiteBoxTest"
+```
+
+## Main Components
+
+- `src/main/java/com/banking/model/Account.java` - balance, account status, and direct account operations.
+- `src/main/java/com/banking/controller/AccountService.java` - transfer validation and daily transfer tracking.
+- `src/main/java/com/banking/controller/ClientController.java` - deposit, withdrawal, and transfer result messages.
+- `src/main/java/com/banking/credit/CreditScoreService.java` - credit-score approval rules.
+- `src/test/java/com/banking/blackbox/` - Section A black-box and Selenium tests.
+- `src/test/java/banking/` - white-box and state-based test suites.
+- `src/test/java/com/banking/integration/` - controller-service-account integration tests.
+- `src/test/java/com/banking/mutation/` - mutation-killing test cases.
+
+## IDE Setup
+
+Open the repository as a Maven project in IntelliJ IDEA, VS Code, or Eclipse. Import `pom.xml`, wait for Maven dependencies to resolve, and run individual `*Test.java` classes or the `src/test/java` source root.
