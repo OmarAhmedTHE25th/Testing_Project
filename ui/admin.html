@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Approval Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    button { margin-right: 4px; padding: 4px 8px; }
+    #auditLog { margin-top: 15px; padding: 10px; background: #f4f4f4; border: 1px solid #ddd; min-height: 50px; }
+  </style>
+</head>
+<body>
+  <h2>Admin Approval & Account Management</h2>
+  <table>
+    <thead>
+      <tr><th>Account #</th><th>Owner</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>ACC-1001</td><td>John Doe</td><td id="status-1001">Unverified</td>
+        <td>
+          <button onclick="transition('1001', 'Verify')">Verify</button>
+          <button onclick="transition('1001', 'Suspend')">Suspend</button>
+          <button onclick="transition('1001', 'Appeal')">Appeal</button>
+          <button onclick="transition('1001', 'Close')">Close</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Audit Log</h3>
+  <div id="auditLog"></div>
+
+  <script>
+    const allowed = {
+      Unverified: { Verify: 'Verified', Close: 'Closed' },
+      Verified: { Suspend: 'Suspended', Close: 'Closed' },
+      Suspended: { Appeal: 'Verified', Close: 'Closed' },
+      Closed: {}
+    };
+
+    function transition(id, action) {
+      const cell = document.getElementById('status-' + id);
+      const current = cell.textContent;
+      const next = allowed[current][action];
+      const log = document.getElementById('auditLog');
+
+      if (!next) {
+        log.innerHTML += `<p style="color:red;">BLOCKED: Illegal transition (${current} -> ${action}) for ACC-${id}</p>`;
+        return;
+      }
+      cell.textContent = next;
+      log.innerHTML += `<p style="color:green;">ACC-${id}: ${current} --[${action}]--> ${next}</p>`;
+    }
+  </script>
+</body>
+</html>

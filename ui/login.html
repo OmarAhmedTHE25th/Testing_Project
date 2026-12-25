@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Banking System - Login</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, select, button { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+    button { margin-top: 15px; background: #007bff; color: white; border: none; cursor: pointer; }
+    #errorMsg { color: red; margin-top: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Login & Role Selection</h2>
+  <form id="loginForm">
+    <label for="clientId">Client ID:</label>
+    <input type="text" id="clientId" placeholder="ACC-1001">
+
+    <label for="password">Password / PIN:</label>
+    <input type="password" id="password" placeholder="4-8 alphanumeric chars">
+
+    <label for="role">Role:</label>
+    <select id="role">
+      <option value="">-- Select Role --</option>
+      <option value="Client">Client</option>
+      <option value="Administrator">Administrator</option>
+    </select>
+
+    <button type="submit" id="loginBtn">Login</button>
+    <p id="errorMsg"></p>
+  </form>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const id = document.getElementById('clientId').value.trim();
+      const pass = document.getElementById('password').value;
+      const role = document.getElementById('role').value;
+      const err = document.getElementById('errorMsg');
+      err.textContent = '';
+
+      if (!id) {
+        err.textContent = 'Client ID cannot be blank.';
+        return;
+      }
+      if (!/^ACC-\d{4}$/.test(id)) {
+        err.textContent = 'Invalid format. Expected format: ACC-XXXX.';
+        return;
+      }
+      if (pass.length < 4) {
+        err.textContent = 'Password must be at least 4 characters long.';
+        return;
+      }
+      if (pass.length > 8) {
+        err.textContent = 'Password cannot exceed 8 characters.';
+        return;
+      }
+      if (!/^[a-zA-Z0-9]+$/.test(pass)) {
+        err.textContent = 'Password must contain alphanumeric characters only.';
+        return;
+      }
+      if (!role) {
+        err.textContent = 'Please select a user role.';
+        return;
+      }
+
+      if (role === 'Client') {
+        window.location.href = 'dashboard.html?id=' + encodeURIComponent(id);
+      } else {
+        window.location.href = 'admin.html';
+      }
+    });
+  </script>
+</body>
+</html>

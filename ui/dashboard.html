@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Client Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+    .status { font-weight: bold; padding: 4px 8px; border-radius: 4px; color: white; }
+    .Verified { background-color: green; }
+    .Suspended { background-color: orange; }
+    .Closed { background-color: red; }
+    button { padding: 8px 12px; margin: 5px 5px 5px 0; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    #notification { margin-top: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Client Dashboard</h2>
+  <p>Client Name: <strong id="clientName">John Doe</strong></p>
+  <p>Account Number: <strong id="accountNumber">ACC-1001</strong></p>
+  <p>Balance: $<strong id="balance">1000.00</strong></p>
+  <p>Status: <span id="statusLabel" class="status Verified">Verified</span></p>
+
+  <hr>
+  <label for="amount">Amount ($):</label>
+  <input type="text" id="amount" placeholder="Enter amount">
+  <br><br>
+  <button id="depositBtn" onclick="handleTx('deposit')">Deposit</button>
+  <button id="withdrawBtn" onclick="handleTx('withdraw')">Withdraw</button>
+  <button id="transferBtn" onclick="handleTx('transfer')">Transfer</button>
+  <p id="notification"></p>
+
+  <hr>
+  <label>Simulate Account State (for testing):</label>
+  <select id="stateSelector" onchange="applyState(this.value)">
+    <option value="Verified">Verified</option>
+    <option value="Suspended">Suspended</option>
+    <option value="Closed">Closed</option>
+  </select>
+
+  <script>
+    let balance = 1000.00;
+    let currentStatus = 'Verified';
+
+    function applyState(state) {
+      currentStatus = state;
+      const label = document.getElementById('statusLabel');
+      label.textContent = state;
+      label.className = 'status ' + state;
+
+      document.getElementById('depositBtn').disabled = (state === 'Closed');
+      document.getElementById('withdrawBtn').disabled = (state === 'Suspended' || state === 'Closed');
+      document.getElementById('transferBtn').disabled = (state === 'Suspended' || state === 'Closed');
+    }
+
+    function handleTx(type) {
+      const val = document.getElementById('amount').value.trim();
+      const note = document.getElementById('notification');
+      const num = Number(val);
+
+      if (!val || isNaN(num) || num <= 0) {
+        note.style.color = 'red';
+        note.textContent = 'Invalid amount: Must be a positive number.';
+        return;
+      }
+      if (type === 'deposit') {
+        balance += num;
+        note.style.color = 'green';
+        note.textContent = 'Deposit successful';
+      } else if (type === 'withdraw') {
+        if (num > balance) {
+          note.style.color = 'red';
+          note.textContent = 'Withdrawal failed: Insufficient balance.';
+          return;
+        }
+        balance -= num;
+        note.style.color = 'green';
+        note.textContent = 'Withdrawal successful';
+      } else if (type === 'transfer') {
+        if (num > 1000 || num > balance) {
+          note.style.color = 'red';
+          note.textContent = 'Transfer failed: Check status, balance, or transfer limit ($1,000.00)';
+          return;
+        }
+        balance -= num;
+        note.style.color = 'green';
+        note.textContent = 'Transfer successful';
+      }
+      document.getElementById('balance').textContent = balance.toFixed(2);
+    }
+  </script>
+</body>
+</html>
