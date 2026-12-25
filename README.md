@@ -28,7 +28,7 @@ Testing_Project/
 ├── run-tests.ps1                            # PowerShell JUnit 5 test runner (no Maven needed)
 ├── README.md                                # Project overview, structure & contribution guide
 ├── docs/                                    # Reports, test case tables, CFGs, matrices & summaries
-│   ├── SectionA_BlackBox_Report.md          # (Planned) EP & BVA tables
+│   ├── SectionA_BlackBox_Report.md          # (Done) EP & BVA tables, GUI test cases & defects
 │   ├── SectionB_WhiteBox_Report.md          # (Planned) CFGs & branch coverage
 │   ├── SectionC_UI_Report.md                # (Done) GUI test cases and Selenium automation
 │   ├── SectionD_StateBased_Report.md        # (Done) Matrices, scenarios, bugs & execution results
@@ -58,7 +58,7 @@ Testing_Project/
         │   └── BankingSystemStateTransitionTest.java
         └── com/banking/
             ├── TestRunner.java              # Lightweight JUnit 5 Platform console runner
-            ├── blackbox/                    # (Planned) Section A JUnit tests
+            ├── blackbox/                    # (Done) Section A JUnit tests (AccountBlackBoxTest, GuiBlackBoxTest)
             ├── whitebox/                    # (Planned) Section B JUnit tests
             ├── ui/                          # (Done) Section C Selenium GUI tests
             │   └── test_gui.py
@@ -76,6 +76,7 @@ Testing_Project/
 ### Prerequisites
 - **JDK 21** (installed at `C:\Program Files\Java\jdk-21` or on `PATH`)
 - **JUnit 5.10.2** (resolved automatically via Maven, or loaded from `~/.m2/repository` by `run-tests.ps1`)
+- **Google Chrome** for `GuiBlackBoxTest` (Selenium is resolved by Maven; `run-tests.ps1` skips this class)
 
 ### Option 1: Maven (Recommended when Maven is installed)
 ```bash
@@ -131,7 +132,7 @@ To keep the repository clean and avoid merge conflicts while working in parallel
 
 ## Completed Sections
 - [x] **Section E — TDD (Client Credit Score Check):** [docs/SectionE_TDD_Report.md](docs/SectionE_TDD_Report.md) (`29/29` JUnit 5 tests passing)
-- [ ] **Section A — Black-Box Testing**
+- [x] **Section A — Black-Box Testing:** [docs/SectionA_BlackBox_Report.md](docs/SectionA_BlackBox_Report.md) (113 JUnit 5 cases; 16 fail because of 9 documented defects)
 - [ ] **Section B — White-Box Testing**
 - [x] **Section C — UI/GUI Testing:** [docs/SectionC_UI_Report.md](docs/SectionC_UI_Report.md)
 - [x] **Section D — State-Based Testing:** [docs/SectionD_StateBased_Report.md](docs/SectionD_StateBased_Report.md) (40 focused tests; six specification mismatches remain failing)

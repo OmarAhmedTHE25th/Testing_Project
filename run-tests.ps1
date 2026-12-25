@@ -25,7 +25,8 @@ $mainFiles = Get-ChildItem -Path "src\main\java" -Recurse -Filter "*.java" | For
 & $javac -d "out\main" $mainFiles
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-$testFiles = Get-ChildItem -Path "src\test\java" -Recurse -Filter "*.java" | ForEach-Object { $_.FullName }
+# GuiBlackBoxTest needs Selenium, which only Maven resolves
+$testFiles = Get-ChildItem -Path "src\test\java" -Recurse -Filter "*.java" | Where-Object { $_.Name -ne "GuiBlackBoxTest.java" } | ForEach-Object { $_.FullName }
 & $javac -cp "out\main;$cp" -d "out\test" $testFiles
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
