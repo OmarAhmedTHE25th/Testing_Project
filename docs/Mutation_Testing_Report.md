@@ -1,13 +1,13 @@
 # Task 5 — Mutation Testing Report
 
 **Production Targets (`src/main/java/com/banking/`):**
-- [`Account.java`](../../src/main/java/com/banking/model/Account.java)
-- [`AccountService.java`](../../src/main/java/com/banking/controller/AccountService.java)
-- [`ClientController.java`](../../src/main/java/com/banking/controller/ClientController.java)
-- [`CreditScoreService.java`](../../src/main/java/com/banking/credit/CreditScoreService.java)
+- [`Account.java`](../src/main/java/com/banking/model/Account.java)
+- [`AccountService.java`](../src/main/java/com/banking/controller/AccountService.java)
+- [`ClientController.java`](../src/main/java/com/banking/controller/ClientController.java)
+- [`CreditScoreService.java`](../src/main/java/com/banking/credit/CreditScoreService.java)
 
-**Targeted New Test Suite:** [`src/test/java/com/banking/mutation/BankingMutationKillTest.java`](../../src/test/java/com/banking/mutation/BankingMutationKillTest.java) (copy in [`BankingMutationKillTest.java`](./BankingMutationKillTest.java))  
-**Harness & Raw Artifacts:** [`run_mutations.py`](./run_mutations.py), [`baseline_results.csv`](./baseline_results.csv), [`final_results.csv`](./final_results.csv), [`baseline_results.json`](./baseline_results.json), [`final_results.json`](./final_results.json), [`diffs/`](./diffs/)
+**Targeted New Test Suite:** [`src/test/java/com/banking/mutation/BankingMutationKillTest.java`](../src/test/java/com/banking/mutation/BankingMutationKillTest.java)  
+**Harness & Raw Artifacts:** [`run_mutations.py`](../results/mutation/run_mutations.py), [`baseline_results.csv`](../results/mutation/baseline_results.csv), [`final_results.csv`](../results/mutation/final_results.csv), [`baseline_results.json`](../results/mutation/baseline_results.json), [`final_results.json`](../results/mutation/final_results.json), [`diffs/`](../results/mutation/diffs/)
 
 ---
 
@@ -15,9 +15,9 @@
 
 - **Tooling Check:** `pom.xml` has JUnit Jupiter `5.10.2` and JaCoCo `0.8.12`, with no mutation plugin (such as PITest) preconfigured.
 - **Baseline Verification:** All JUnit 5 tests exercising `com.banking` production classes (`CreditScoreServiceTest` [29 tests] + `BankingIntegrationTest` [8 tests] = `37/37` tests, plus `19/19` in `TransactionProcessorWhiteBoxTest`) pass cleanly before mutation injection. *(Note: Section D's `AccountOperationStateMatrixTest` and `BankingSystemStateTransitionTest` test the isolated `banking` test-scope copy and contain 6 pre-existing specification-mismatch failures; excluding them prevents false-positive kills.)*
-- **Controlled Mutation Protocol ([`run_mutations.py`](./run_mutations.py)):**
+- **Controlled Mutation Protocol ([`run_mutations.py`](../results/mutation/run_mutations.py)):**
   1. Snapshots SHA-256 checksums of all `src/main/java/**/*.java` files and verifies the unmutated suite passes (`0` failures).
-  2. Injects exactly **one** mutant at a time, writes its unified diff to [`diffs/Mxx.diff`](./diffs/), recompiles, runs the JUnit 5 `com.banking` suite, and captures exact failing `TestClass#testMethod` identifiers.
+  2. Injects exactly **one** mutant at a time, writes its unified diff to [`diffs/Mxx.diff`](../results/mutation/diffs/), recompiles, runs the JUnit 5 `com.banking` suite, and captures exact failing `TestClass#testMethod` identifiers.
   3. Restores the original source bytes inside a `finally` block and verifies byte-for-byte SHA-256 restoration before proceeding.
 
 ---
@@ -63,7 +63,7 @@ $$\text{Mutation Score} = \frac{\text{Killed Mutants}}{\text{Total Mutants} - \t
 | **M20** | `CreditScoreService.java:85` | ROR (`<` to `<=`) | `creditScore < MIN_CREDIT_SCORE` $\to$ `creditScore <= ...` | `KILLED` | **`KILLED`** | `CreditScoreServiceTest#boundaryValidScoresDoNotThrow` *(+2)* |
 | **M21** | `AccountService.java:22` | COR *(Equivalent)* | `amount <= 0 \|\| amount > source.getBalance()` $\to$ `amount <= 0` | `EQUIVALENT` | `EQUIVALENT` | *None — provably equivalent (see §4.2)* |
 
-*(Full semicolon-delimited lists of every killing method per mutant are recorded in [`baseline_results.csv`](./baseline_results.csv) and [`final_results.csv`](./final_results.csv).)*
+*(Full semicolon-delimited lists of every killing method per mutant are recorded in [`baseline_results.csv`](../results/mutation/baseline_results.csv) and [`final_results.csv`](../results/mutation/final_results.csv).)*
 
 ---
 

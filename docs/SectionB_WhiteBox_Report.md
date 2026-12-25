@@ -1,8 +1,8 @@
 # Task 2 (Section B) — White-Box Testing: `TransactionProcessor.validateTransactionMetrics`
 
 **Target Method:** `banking.TransactionProcessor.validateTransactionMetrics(double amount, double balance, String status, int creditScore)`  
-**Source File:** [`src/test/java/banking/BankingSystemCodePackage.java`](../../src/test/java/banking/BankingSystemCodePackage.java) (lines 178–195, unmodified)  
-**Test Suite:** [`src/test/java/banking/TransactionProcessorWhiteBoxTest.java`](../../src/test/java/banking/TransactionProcessorWhiteBoxTest.java) (copy in [`TransactionProcessorWhiteBoxTest.java`](./TransactionProcessorWhiteBoxTest.java))
+**Source File:** [`src/test/java/banking/BankingSystemCodePackage.java`](../src/test/java/banking/BankingSystemCodePackage.java) (lines 178–195, unmodified)  
+**Test Suite:** [`src/test/java/banking/TransactionProcessorWhiteBoxTest.java`](../src/test/java/banking/TransactionProcessorWhiteBoxTest.java)
 
 ---
 
@@ -71,9 +71,9 @@
 
 ## 2. Control Flow Graph (CFG)
 
-Diagram sources and exports in this folder: [`cfg.dot`](./cfg.dot), [`cfg.mmd`](./cfg.mmd), [`cfg.svg`](./cfg.svg), [`cfg.png`](./cfg.png).
+Diagram sources and exports: [`cfg.dot`](../results/whitebox/cfg.dot), [`cfg.mmd`](../results/whitebox/cfg.mmd), [`cfg.svg`](../results/whitebox/cfg.svg), [`cfg.png`](../results/whitebox/cfg.png).
 
-![Control Flow Graph for validateTransactionMetrics](./cfg.png)
+![Control Flow Graph for validateTransactionMetrics](../results/whitebox/cfg.png)
 
 ```mermaid
 flowchart TD
@@ -128,7 +128,7 @@ Java's short-circuit `&&` operator on lines 187 and 190 compiles each operand in
 2. **Decision Predicates ($D = 6$ atomic binary predicates: `D1`–`D6`):**
    $$V(G) = D + 1 = 6 + 1 = 7$$
    *(Note: Collapsing compound `&&` expressions without short-circuit decomposition would count 4 `if` statements and yield $4 + 1 = 5$, under-counting short-circuit branches; decomposing `&&` matches both McCabe's predicate rule and JaCoCo's bytecode complexity counter of `7`.)*
-3. **Planar Regions ($R$ faces in the zero-crossing planar embedding [`cfg.png`](./cfg.png)):**
+3. **Planar Regions ($R$ faces in the zero-crossing planar embedding [`cfg.png`](../results/whitebox/cfg.png)):**
    - $R_1$: Bounded by `N6 -> N7 -> N9` (`e8, e11`) and short-circuit `N6 -> N9` (`e9`).
    - $R_2$: Bounded by `N9 -> N10 -> N12` (`e13, e16`) and short-circuit `N9 -> N12` (`e14`).
    - $R_3$: Bounded by `N10 -> N12 -> N13` (`e16, e18`) and `N10 -> N11 -> N13` (`e15, e17`).
@@ -193,7 +193,7 @@ mvn clean test -Dtest=TransactionProcessorWhiteBoxTest
 - **Tests Run:** `19` (`7` basis-path tests + `12` feasible-path, boundary, and defensive tests)
 - **Passed:** `19` | **Failed:** `0` | **Errors:** `0` | **Skipped:** `0`
 
-### JaCoCo 0.8.12 Coverage Report ([`coverage/index.html`](./coverage/index.html), [`coverage/jacoco.csv`](./coverage/jacoco.csv), [`coverage/jacoco.xml`](./coverage/jacoco.xml))
+### JaCoCo 0.8.12 Coverage Report ([`coverage/index.html`](../results/whitebox/coverage/index.html), [`coverage/jacoco.csv`](../results/whitebox/coverage/jacoco.csv), [`coverage/jacoco.xml`](../results/whitebox/coverage/jacoco.xml))
 
 | Scope | Instructions | Branches | Lines | Cyclomatic Complexity | Methods |
 | :--- | :--- | :--- | :--- | :--- | :--- |

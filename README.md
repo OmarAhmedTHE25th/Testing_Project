@@ -7,12 +7,12 @@ Java 21 / JUnit 5 implementation of the Software Testing, Validation, and Verifi
 | Section | Deliverable | Status |
 | --- | --- | --- |
 | Section A - Black-box testing | Equivalence partitioning, boundary value analysis, and GUI tests | [Report](docs/SectionA_BlackBox_Report.md) |
-| Section B - White-box testing | Basis paths and JaCoCo coverage for `validateTransactionMetrics` | [Report](results/whitebox/README.md) |
+| Section B - White-box testing | Basis paths and JaCoCo coverage for `validateTransactionMetrics` | [Report](docs/SectionB_WhiteBox_Report.md) |
 | Section C - UI testing | Static GUI test cases and Selenium automation | [Report](docs/SectionC_UI_Report.md) |
 | Section D - State-based testing | Operation and account lifecycle state matrices | [Report](docs/SectionD_StateBased_Report.md) |
 | Section E - TDD | Client credit score verification | [Report](docs/SectionE_TDD_Report.md) |
 | Integration testing | `ClientController` -> `AccountService` -> `Account` | [Report](docs/Integration_Testing_Report.md) |
-| Mutation testing | 21 controlled mutants and mutation-kill tests | [Report](results/mutation/README.md) |
+| Mutation testing | 21 controlled mutants and mutation-kill tests | [Report](docs/Mutation_Testing_Report.md) |
 
 ## Key Results
 
