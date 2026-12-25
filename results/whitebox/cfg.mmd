@@ -1,0 +1,39 @@
+flowchart TD
+    N1(["N1: ENTRY — validateTransactionMetrics(amount, balance, status, creditScore)"])
+    N2{"N2 (D1, L181): status.equals('Closed')?"}
+    N3["N3 (L182): return false"]
+    N4{"N4 (D2, L184): amount <= 0?"}
+    N5["N5 (L185): return false"]
+    N6{"N6 (D3, L187a): status.equals('Suspended')?"}
+    N7{"N7 (D4, L187b): amount > 100.0?"}
+    N8["N8 (L188): return false"]
+    N9{"N9 (D5, L190a): creditScore < 600?"}
+    N10{"N10 (D6, L190b): amount > 500.0?"}
+    N11["N11 (L191): return false"]
+    N12["N12 (L193): return true"]
+    N13((("N13: EXIT")))
+
+    N1 -->|"e1"| N2
+    N2 -->|"e2 [True / B1]"| N3
+    N2 -->|"e3 [False / B2]"| N4
+    N3 -->|"e4"| N13
+
+    N4 -->|"e5 [True / B3]"| N5
+    N4 -->|"e6 [False / B4]"| N6
+    N5 -->|"e7"| N13
+
+    N6 -->|"e8 [True / B5]"| N7
+    N6 -->|"e9 [False / B6] (short-circuit)"| N9
+
+    N7 -->|"e10 [True / B7]"| N8
+    N7 -->|"e11 [False / B8]"| N9
+    N8 -->|"e12"| N13
+
+    N9 -->|"e13 [True / B9]"| N10
+    N9 -->|"e14 [False / B10] (short-circuit)"| N12
+
+    N10 -->|"e15 [True / B11]"| N11
+    N10 -->|"e16 [False / B12]"| N12
+    N11 -->|"e17"| N13
+
+    N12 -->|"e18"| N13

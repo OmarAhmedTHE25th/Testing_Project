@@ -39,6 +39,72 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
             </plugin>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.12</version>
+                <executions>
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>jacoco-whitebox-report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target xmlns:jacoco="antlib:org.jacoco.ant">
+                                <taskdef uri="antlib:org.jacoco.ant" resource="org/jacoco/ant/antlib.xml"/>
+                                <jacoco:report>
+                                    <executiondata>
+                                        <fileset dir="${project.build.directory}"
+                                                 includes="jacoco.exec"
+                                                 erroronmissingdir="false"/>
+                                    </executiondata>
+                                    <structure name="TransactionProcessor White-Box Coverage">
+                                        <classfiles>
+                                            <fileset dir="${project.build.testOutputDirectory}"
+                                                     includes="banking/TransactionProcessor.class"/>
+                                        </classfiles>
+                                        <sourcefiles encoding="UTF-8">
+                                            <fileset dir="${project.build.testSourceDirectory}"
+                                                     includes="banking/BankingSystemCodePackage.java"/>
+                                        </sourcefiles>
+                                    </structure>
+                                    <html destdir="${project.build.directory}/site/jacoco-whitebox"/>
+                                    <xml destfile="${project.build.directory}/site/jacoco-whitebox/jacoco.xml"/>
+                                    <csv destfile="${project.build.directory}/site/jacoco-whitebox/jacoco.csv"/>
+                                </jacoco:report>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.jacoco</groupId>
+                        <artifactId>org.jacoco.ant</artifactId>
+                        <version>0.8.12</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
         </plugins>
     </build>
 </project>
