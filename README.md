@@ -53,7 +53,7 @@ Testing_Project/
     │   └── mutants/                         # (Planned) Manual mutants M1–M6 (Mutation Testing)
     └── test/java/
         ├── banking/                         # Section D tests for the supplied code package
-        │   ├── BankingSystemCodePackage.java # Unchanged test-scope copy from Downloads
+        │   ├── BankingSystemCodePackage.java 
         │   ├── AccountOperationStateMatrixTest.java
         │   └── BankingSystemStateTransitionTest.java
         └── com/banking/
