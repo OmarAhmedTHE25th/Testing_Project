@@ -12,10 +12,10 @@ This repository contains the test suites, supporting Java modules, and testing d
 - End-to-end testing methodologies:
   - **Section A:** Black-Box Testing (Equivalence Partitioning & Boundary Value Analysis)
   - **Section B:** White-Box Testing (Control Flow Graphs, decision/branch coverage)
-  - **Section C:** UI Testing (input validation, state-dependent controls, Selenium/manual checklists)
+  - **Section C:** UI Testing (input validation, state-dependent controls, Selenium/manual checklists) *(implemented)*
   - **Section D:** State-Based Testing (state transition matrix & illegal transition checks)
   - **Mutation Testing:** Manual mutants (M1–M6), mutant killing, and mutation score calculation
-  - **Integration Testing:** GUI → Controller → Service/Account flows
+  - **Integration Testing:** GUI → Controller → Service/Account flows *(implemented)*
   - **Section E:** Test-Driven Development (TDD) for the *Client Credit Score Check* feature *(implemented)*
 
 ---
@@ -30,10 +30,15 @@ Testing_Project/
 ├── docs/                                    # Reports, test case tables, CFGs, matrices & summaries
 │   ├── SectionA_BlackBox_Report.md          # (Planned) EP & BVA tables
 │   ├── SectionB_WhiteBox_Report.md          # (Planned) CFGs & branch coverage
-│   ├── SectionC_UI_Report.md                # (Planned) UI bug list & functional checklist
+│   ├── SectionC_UI_Report.md                # (Done) GUI test cases and Selenium automation
 │   ├── SectionD_StateBased_Report.md        # (Planned) State transition matrix & scenarios
 │   ├── Mutation_Testing_Report.md           # (Planned) Mutants M1–M6 & mutation score
+│   ├── Integration_Testing_Report.md        # (Done) Controller -> Service -> Account flows
 │   └── SectionE_TDD_Report.md               # (Done) Test plan, expected behavior, cases & summary
+├── ui/                                      # Banking GUI mockup pages
+│   ├── login.html                           # Login and role selection
+│   ├── dashboard.html                       # Client transactions and account states
+│   └── admin.html                           # Account transitions and audit log
 └── src/
     ├── main/java/com/banking/
     │   ├── model/
@@ -44,16 +49,18 @@ Testing_Project/
     │   │   ├── CreditScoreServiceStub.java
     │   │   └── CreditScoreService.java
     │   ├── processor/                       # (Planned) TransactionProcessor (Section B)
-    │   ├── controller/                      # (Planned) ClientController / AccountService (Integration)
+    │   ├── controller/                      # (Done) ClientController / AccountService (Integration)
     │   └── mutants/                         # (Planned) Manual mutants M1–M6 (Mutation Testing)
     └── test/java/com/banking/
         ├── TestRunner.java                  # Lightweight JUnit 5 Platform console runner
         ├── blackbox/                        # (Planned) Section A JUnit tests
         ├── whitebox/                        # (Planned) Section B JUnit tests
-        ├── ui/                              # (Planned) Section C Selenium / UI tests
+        ├── ui/                              # (Done) Section C Selenium GUI tests
+        │   └── test_gui.py
         ├── state/                           # (Planned) Section D state transition tests
         ├── mutation/                        # (Planned) Mutation testing JUnit suite
-        ├── integration/                     # (Planned) Controller -> Service integration tests
+        ├── integration/                     # (Done) Controller -> Service integration tests
+        │   └── BankingIntegrationTest.java
         └── credit/
             └── CreditScoreServiceTest.java  # (Done) Section E TDD JUnit 5 suite (29 tests)
 ```
@@ -104,10 +111,10 @@ To keep the repository clean and avoid merge conflicts while working in parallel
 | :--- | :--- | :--- | :--- |
 | **Section A: Black-Box** | `model/` (uses `Account`) | `blackbox/` | `SectionA_BlackBox_Report.md` |
 | **Section B: White-Box** | `processor/` (`TransactionProcessor`) | `whitebox/` | `SectionB_WhiteBox_Report.md` |
-| **Section C: UI Testing** | *(GUI HTML/mockups in `ui/` if added)* | `ui/` | `SectionC_UI_Report.md` |
+| **Section C: UI/GUI Testing** *(Done)* | `ui/` (`login.html`, `dashboard.html`, `admin.html`) | `ui/test_gui.py` | `SectionC_UI_Report.md` |
 | **Section D: State-Based** | `model/` (state transitions) | `state/` | `SectionD_StateBased_Report.md` |
 | **Mutation Testing** | `mutants/` (mutants `M1`–`M6`) | `mutation/` | `Mutation_Testing_Report.md` |
-| **Integration Testing** | `controller/` (`ClientController`, `AccountService`) | `integration/` | `Integration_Testing_Report.md` |
+| **Integration Testing** *(Done)* | `controller/` (`ClientController`, `AccountService`) | `integration/` | `Integration_Testing_Report.md` |
 | **Section E: TDD** *(Done)* | `credit/` | `credit/` | `SectionE_TDD_Report.md` |
 
 ### 3. Coding & Testing Guidelines
@@ -122,7 +129,7 @@ To keep the repository clean and avoid merge conflicts while working in parallel
 - [x] **Section E — TDD (Client Credit Score Check):** [docs/SectionE_TDD_Report.md](docs/SectionE_TDD_Report.md) (`29/29` JUnit 5 tests passing)
 - [ ] **Section A — Black-Box Testing**
 - [ ] **Section B — White-Box Testing**
-- [ ] **Section C — UI Testing**
+- [x] **Section C — UI/GUI Testing:** [docs/SectionC_UI_Report.md](docs/SectionC_UI_Report.md)
 - [ ] **Section D — State-Based Testing**
 - [ ] **Mutation Testing**
-- [ ] **Integration Testing**
+- [x] **Integration Testing:** [docs/Integration_Testing_Report.md](docs/Integration_Testing_Report.md)

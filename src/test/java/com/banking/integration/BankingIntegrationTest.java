@@ -14,14 +14,13 @@ class BankingIntegrationTest {
 
     private Account sourceAccount;
     private Account targetAccount;
-    private AccountService accountService;
     private ClientController controller;
 
     @BeforeEach
     void setUp() {
         sourceAccount = new Account(1000.00, "Verified");
         targetAccount = new Account(500.00, "Verified");
-        accountService = new AccountService();
+        AccountService accountService = new AccountService();
         controller = new ClientController(accountService);
     }
 
