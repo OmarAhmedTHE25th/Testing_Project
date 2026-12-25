@@ -31,7 +31,7 @@ Testing_Project/
 │   ├── SectionA_BlackBox_Report.md          # (Planned) EP & BVA tables
 │   ├── SectionB_WhiteBox_Report.md          # (Planned) CFGs & branch coverage
 │   ├── SectionC_UI_Report.md                # (Done) GUI test cases and Selenium automation
-│   ├── SectionD_StateBased_Report.md        # (Planned) State transition matrix & scenarios
+│   ├── SectionD_StateBased_Report.md        # (Done) Matrices, scenarios, bugs & execution results
 │   ├── Mutation_Testing_Report.md           # (Planned) Mutants M1–M6 & mutation score
 │   ├── Integration_Testing_Report.md        # (Done) Controller -> Service -> Account flows
 │   └── SectionE_TDD_Report.md               # (Done) Test plan, expected behavior, cases & summary
@@ -51,18 +51,22 @@ Testing_Project/
     │   ├── processor/                       # (Planned) TransactionProcessor (Section B)
     │   ├── controller/                      # (Done) ClientController / AccountService (Integration)
     │   └── mutants/                         # (Planned) Manual mutants M1–M6 (Mutation Testing)
-    └── test/java/com/banking/
-        ├── TestRunner.java                  # Lightweight JUnit 5 Platform console runner
-        ├── blackbox/                        # (Planned) Section A JUnit tests
-        ├── whitebox/                        # (Planned) Section B JUnit tests
-        ├── ui/                              # (Done) Section C Selenium GUI tests
-        │   └── test_gui.py
-        ├── state/                           # (Planned) Section D state transition tests
-        ├── mutation/                        # (Planned) Mutation testing JUnit suite
-        ├── integration/                     # (Done) Controller -> Service integration tests
-        │   └── BankingIntegrationTest.java
-        └── credit/
-            └── CreditScoreServiceTest.java  # (Done) Section E TDD JUnit 5 suite (29 tests)
+    └── test/java/
+        ├── banking/                         # Section D tests for the supplied code package
+        │   ├── BankingSystemCodePackage.java # Unchanged test-scope copy from Downloads
+        │   ├── AccountOperationStateMatrixTest.java
+        │   └── BankingSystemStateTransitionTest.java
+        └── com/banking/
+            ├── TestRunner.java              # Lightweight JUnit 5 Platform console runner
+            ├── blackbox/                    # (Planned) Section A JUnit tests
+            ├── whitebox/                    # (Planned) Section B JUnit tests
+            ├── ui/                          # (Done) Section C Selenium GUI tests
+            │   └── test_gui.py
+            ├── mutation/                    # (Planned) Mutation testing JUnit suite
+            ├── integration/                 # (Done) Controller -> Service integration tests
+            │   └── BankingIntegrationTest.java
+            └── credit/
+                └── CreditScoreServiceTest.java # (Done) Section E TDD JUnit 5 suite (29 tests)
 ```
 
 ---
@@ -112,7 +116,7 @@ To keep the repository clean and avoid merge conflicts while working in parallel
 | **Section A: Black-Box** | `model/` (uses `Account`) | `blackbox/` | `SectionA_BlackBox_Report.md` |
 | **Section B: White-Box** | `processor/` (`TransactionProcessor`) | `whitebox/` | `SectionB_WhiteBox_Report.md` |
 | **Section C: UI/GUI Testing** *(Done)* | `ui/` (`login.html`, `dashboard.html`, `admin.html`) | `ui/test_gui.py` | `SectionC_UI_Report.md` |
-| **Section D: State-Based** | `model/` (state transitions) | `state/` | `SectionD_StateBased_Report.md` |
+| **Section D: State-Based** | Supplied package (test-scope copy only) | `src/test/java/banking/` | `SectionD_StateBased_Report.md` |
 | **Mutation Testing** | `mutants/` (mutants `M1`–`M6`) | `mutation/` | `Mutation_Testing_Report.md` |
 | **Integration Testing** *(Done)* | `controller/` (`ClientController`, `AccountService`) | `integration/` | `Integration_Testing_Report.md` |
 | **Section E: TDD** *(Done)* | `credit/` | `credit/` | `SectionE_TDD_Report.md` |
@@ -130,6 +134,6 @@ To keep the repository clean and avoid merge conflicts while working in parallel
 - [ ] **Section A — Black-Box Testing**
 - [ ] **Section B — White-Box Testing**
 - [x] **Section C — UI/GUI Testing:** [docs/SectionC_UI_Report.md](docs/SectionC_UI_Report.md)
-- [ ] **Section D — State-Based Testing**
+- [x] **Section D — State-Based Testing:** [docs/SectionD_StateBased_Report.md](docs/SectionD_StateBased_Report.md) (40 focused tests; six specification mismatches remain failing)
 - [ ] **Mutation Testing**
 - [x] **Integration Testing:** [docs/Integration_Testing_Report.md](docs/Integration_Testing_Report.md)
