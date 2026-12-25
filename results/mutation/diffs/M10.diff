@@ -1,0 +1,11 @@
+--- a/src/main/java/com/banking/controller/AccountService.java
++++ b/src/main/java/com/banking/controller/AccountService.java
+@@ -20,7 +20,7 @@
+         if (source == null || target == null) return false;
+         if (!"Verified".equals(source.getStatus())) return false;
+         if (amount <= 0 || amount > source.getBalance()) return false;
+-        if (amount > DAILY_TRANSFER_LIMIT || (dailyTransferred + amount) > DAILY_TRANSFER_LIMIT) {
++        if (amount >= DAILY_TRANSFER_LIMIT || (dailyTransferred + amount) > DAILY_TRANSFER_LIMIT) {
+             return false;
+         }
+         boolean withdrawn = source.withdraw(amount);

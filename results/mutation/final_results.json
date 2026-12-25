@@ -1,0 +1,386 @@
+{
+  "tag": "final",
+  "tests_in_suite": 44,
+  "total_mutants": 21,
+  "equivalent_mutants": 1,
+  "non_equivalent_mutants": 20,
+  "killed": 20,
+  "survived_non_equivalent": 0,
+  "mutation_score_percent": 100.0,
+  "results": [
+    {
+      "mutant_id": "M01",
+      "file_line": "src/main/java/com/banking/model/Account.java:16",
+      "short_file_line": "Account.java:16",
+      "mutation_type": "ROR (Boundary <= to <)",
+      "original": "if (status.equals(\"Closed\") || amount <= 0) {",
+      "mutated": "if (status.equals(\"Closed\") || amount < 0) {",
+      "equivalent": false,
+      "defect": "Allows zero-amount ($0.00) deposits to succeed",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 1,
+      "killing_tests": [
+        "BankingMutationKillTest#zeroAndNegativeDepositRejectedWithoutChangingBalance"
+      ]
+    },
+    {
+      "mutant_id": "M02",
+      "file_line": "src/main/java/com/banking/model/Account.java:16",
+      "short_file_line": "Account.java:16",
+      "mutation_type": "COR (Guard Removal)",
+      "original": "if (status.equals(\"Closed\") || amount <= 0) {",
+      "mutated": "if (amount <= 0) {",
+      "equivalent": false,
+      "defect": "Allows deposits into Closed accounts",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 1,
+      "killing_tests": [
+        "BankingIntegrationTest#testClosedAccountBlocksAllOperations"
+      ]
+    },
+    {
+      "mutant_id": "M03",
+      "file_line": "src/main/java/com/banking/model/Account.java:19",
+      "short_file_line": "Account.java:19",
+      "mutation_type": "AOR (Arithmetic += to -=)",
+      "original": "balance += amount;",
+      "mutated": "balance -= amount;",
+      "equivalent": false,
+      "defect": "Subtracts deposited amount from balance",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 7,
+      "killing_tests": [
+        "BankingMutationKillTest#singleTransferAtExact1000DailyLimitSucceeds",
+        "BankingMutationKillTest#exactFullBalanceTransferWithinDailyLimitSucceeds",
+        "BankingMutationKillTest#cumulativeTransfersAtExact1000DailyLimitSucceed",
+        "BankingIntegrationTest#testCumulativeDailyTransferLimit",
+        "BankingIntegrationTest#testTransferExceedsDailyLimit",
+        "BankingIntegrationTest#testValidDepositFlow",
+        "BankingIntegrationTest#testValidTransferFlow"
+      ]
+    },
+    {
+      "mutant_id": "M04",
+      "file_line": "src/main/java/com/banking/model/Account.java:24",
+      "short_file_line": "Account.java:24",
+      "mutation_type": "COR (Guard Removal)",
+      "original": "if (status.equals(\"Closed\") || status.equals(\"Suspended\")) {",
+      "mutated": "if (status.equals(\"Closed\")) {",
+      "equivalent": false,
+      "defect": "Allows withdrawals from Suspended accounts",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 1,
+      "killing_tests": [
+        "BankingIntegrationTest#testSuspendedAccountBlocksOperations"
+      ]
+    },
+    {
+      "mutant_id": "M05",
+      "file_line": "src/main/java/com/banking/model/Account.java:27",
+      "short_file_line": "Account.java:27",
+      "mutation_type": "ROR (Boundary > to >=)",
+      "original": "if (amount > balance) {",
+      "mutated": "if (amount >= balance) {",
+      "equivalent": false,
+      "defect": "Blocks valid full-balance withdrawal (amount == balance)",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 2,
+      "killing_tests": [
+        "BankingMutationKillTest#exactBalanceWithdrawalSucceedsAndZeroesBalance",
+        "BankingMutationKillTest#exactFullBalanceTransferWithinDailyLimitSucceeds"
+      ]
+    },
+    {
+      "mutant_id": "M06",
+      "file_line": "src/main/java/com/banking/model/Account.java:30",
+      "short_file_line": "Account.java:30",
+      "mutation_type": "AOR (Arithmetic -= to +=)",
+      "original": "balance -= amount;",
+      "mutated": "balance += amount;",
+      "equivalent": false,
+      "defect": "Adds withdrawn amount to balance instead of subtracting",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 7,
+      "killing_tests": [
+        "BankingMutationKillTest#exactBalanceWithdrawalSucceedsAndZeroesBalance",
+        "BankingMutationKillTest#singleTransferAtExact1000DailyLimitSucceeds",
+        "BankingMutationKillTest#exactFullBalanceTransferWithinDailyLimitSucceeds",
+        "BankingMutationKillTest#cumulativeTransfersAtExact1000DailyLimitSucceed",
+        "BankingIntegrationTest#testCumulativeDailyTransferLimit",
+        "BankingIntegrationTest#testValidWithdrawFlow",
+        "BankingIntegrationTest#testValidTransferFlow"
+      ]
+    },
+    {
+      "mutant_id": "M07",
+      "file_line": "src/main/java/com/banking/controller/AccountService.java:15",
+      "short_file_line": "AccountService.java:15",
+      "mutation_type": "ROR (Boundary <= to <)",
+      "original": "if (account == null || amount <= 0) return false;",
+      "mutated": "if (account == null || amount < 0) return false;",
+      "equivalent": false,
+      "defect": "Permits $0.00 withdrawal through AccountService",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 1,
+      "killing_tests": [
+        "BankingMutationKillTest#zeroAmountServiceWithdrawalRejected"
+      ]
+    },
+    {
+      "mutant_id": "M08",
+      "file_line": "src/main/java/com/banking/controller/AccountService.java:21",
+      "short_file_line": "AccountService.java:21",
+      "mutation_type": "CNG (Conditional Negation)",
+      "original": "if (!\"Verified\".equals(source.getStatus())) return false;",
+      "mutated": "if (\"Verified\".equals(source.getStatus())) return false;",
+      "equivalent": false,
+      "defect": "Blocks transfers from Verified accounts",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 6,
+      "killing_tests": [
+        "BankingMutationKillTest#singleTransferAtExact1000DailyLimitSucceeds",
+        "BankingMutationKillTest#getDailyTransferredTracksAccumulatedTransferTotal",
+        "BankingMutationKillTest#exactFullBalanceTransferWithinDailyLimitSucceeds",
+        "BankingMutationKillTest#cumulativeTransfersAtExact1000DailyLimitSucceed",
+        "BankingIntegrationTest#testCumulativeDailyTransferLimit",
+        "BankingIntegrationTest#testValidTransferFlow"
+      ]
+    },
+    {
+      "mutant_id": "M09",
+      "file_line": "src/main/java/com/banking/controller/AccountService.java:22",
+      "short_file_line": "AccountService.java:22",
+      "mutation_type": "ROR (Boundary > to >=)",
+      "original": "if (amount <= 0 || amount > source.getBalance()) return false;",
+      "mutated": "if (amount <= 0 || amount >= source.getBalance()) return false;",
+      "equivalent": false,
+      "defect": "Blocks transfer equal to full source balance",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 1,
+      "killing_tests": [
+        "BankingMutationKillTest#exactFullBalanceTransferWithinDailyLimitSucceeds"
+      ]
+    },
+    {
+      "mutant_id": "M10",
+      "file_line": "src/main/java/com/banking/controller/AccountService.java:23",
+      "short_file_line": "AccountService.java:23",
+      "mutation_type": "ROR ($1,000 Limit > to >=)",
+      "original": "if (amount > DAILY_TRANSFER_LIMIT || (dailyTransferred + amount) > DAILY_TRANSFER_LIMIT) {",
+      "mutated": "if (amount >= DAILY_TRANSFER_LIMIT || (dailyTransferred + amount) > DAILY_TRANSFER_LIMIT) {",
+      "equivalent": false,
+      "defect": "Rejects valid single transfer at exact $1,000.00 limit",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 1,
+      "killing_tests": [
+        "BankingMutationKillTest#singleTransferAtExact1000DailyLimitSucceeds"
+      ]
+    },
+    {
+      "mutant_id": "M11",
+      "file_line": "src/main/java/com/banking/controller/AccountService.java:23",
+      "short_file_line": "AccountService.java:23",
+      "mutation_type": "ROR ($1,000 Cumulative > to >=)",
+      "original": "if (amount > DAILY_TRANSFER_LIMIT || (dailyTransferred + amount) > DAILY_TRANSFER_LIMIT) {",
+      "mutated": "if (amount > DAILY_TRANSFER_LIMIT || (dailyTransferred + amount) >= DAILY_TRANSFER_LIMIT) {",
+      "equivalent": false,
+      "defect": "Rejects valid cumulative transfers totaling exact $1,000.00",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 2,
+      "killing_tests": [
+        "BankingMutationKillTest#singleTransferAtExact1000DailyLimitSucceeds",
+        "BankingMutationKillTest#cumulativeTransfersAtExact1000DailyLimitSucceed"
+      ]
+    },
+    {
+      "mutant_id": "M12",
+      "file_line": "src/main/java/com/banking/controller/AccountService.java:23",
+      "short_file_line": "AccountService.java:23",
+      "mutation_type": "AOR (Arithmetic + to -)",
+      "original": "if (amount > DAILY_TRANSFER_LIMIT || (dailyTransferred + amount) > DAILY_TRANSFER_LIMIT) {",
+      "mutated": "if (amount > DAILY_TRANSFER_LIMIT || (dailyTransferred - amount) > DAILY_TRANSFER_LIMIT) {",
+      "equivalent": false,
+      "defect": "Subtracts transfer amount in cumulative daily-limit check",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 2,
+      "killing_tests": [
+        "BankingMutationKillTest#cumulativeTransfersAtExact1000DailyLimitSucceed",
+        "BankingIntegrationTest#testCumulativeDailyTransferLimit"
+      ]
+    },
+    {
+      "mutant_id": "M13",
+      "file_line": "src/main/java/com/banking/controller/AccountService.java:29",
+      "short_file_line": "AccountService.java:29",
+      "mutation_type": "AOR (Arithmetic += to -=)",
+      "original": "dailyTransferred += amount;",
+      "mutated": "dailyTransferred -= amount;",
+      "equivalent": false,
+      "defect": "Decrements dailyTransferred accumulator after transfer",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 3,
+      "killing_tests": [
+        "BankingMutationKillTest#getDailyTransferredTracksAccumulatedTransferTotal",
+        "BankingMutationKillTest#cumulativeTransfersAtExact1000DailyLimitSucceed",
+        "BankingIntegrationTest#testCumulativeDailyTransferLimit"
+      ]
+    },
+    {
+      "mutant_id": "M14",
+      "file_line": "src/main/java/com/banking/controller/AccountService.java:34",
+      "short_file_line": "AccountService.java:34",
+      "mutation_type": "RVR (Return Value)",
+      "original": "return dailyTransferred;",
+      "mutated": "return 0.0;",
+      "equivalent": false,
+      "defect": "getDailyTransferred() always returns 0.0 instead of tracked total",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 1,
+      "killing_tests": [
+        "BankingMutationKillTest#getDailyTransferredTracksAccumulatedTransferTotal"
+      ]
+    },
+    {
+      "mutant_id": "M15",
+      "file_line": "src/main/java/com/banking/controller/ClientController.java:17",
+      "short_file_line": "ClientController.java:17",
+      "mutation_type": "CNG (Conditional Negation)",
+      "original": "return success ? \"Deposit successful\" : \"Deposit failed\";",
+      "mutated": "return !success ? \"Deposit successful\" : \"Deposit failed\";",
+      "equivalent": false,
+      "defect": "Inverts deposit result message returned by ClientController",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 2,
+      "killing_tests": [
+        "BankingIntegrationTest#testClosedAccountBlocksAllOperations",
+        "BankingIntegrationTest#testValidDepositFlow"
+      ]
+    },
+    {
+      "mutant_id": "M16",
+      "file_line": "src/main/java/com/banking/controller/ClientController.java:27",
+      "short_file_line": "ClientController.java:27",
+      "mutation_type": "CNG (Conditional Negation)",
+      "original": "return success ? \"Transfer successful\" : TRANSFER_FAILED_MSG;",
+      "mutated": "return !success ? \"Transfer successful\" : TRANSFER_FAILED_MSG;",
+      "equivalent": false,
+      "defect": "Inverts transfer result message returned by ClientController",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 7,
+      "killing_tests": [
+        "BankingMutationKillTest#singleTransferAtExact1000DailyLimitSucceeds",
+        "BankingMutationKillTest#cumulativeTransfersAtExact1000DailyLimitSucceed",
+        "BankingIntegrationTest#testCumulativeDailyTransferLimit",
+        "BankingIntegrationTest#testTransferExceedsDailyLimit",
+        "BankingIntegrationTest#testSuspendedAccountBlocksOperations",
+        "BankingIntegrationTest#testClosedAccountBlocksAllOperations",
+        "BankingIntegrationTest#testValidTransferFlow"
+      ]
+    },
+    {
+      "mutant_id": "M17",
+      "file_line": "src/main/java/com/banking/credit/CreditScoreService.java:41",
+      "short_file_line": "CreditScoreService.java:41",
+      "mutation_type": "CNG (Conditional Negation)",
+      "original": "if (!\"Verified\".equals(accountStatus)) {",
+      "mutated": "if (\"Verified\".equals(accountStatus)) {",
+      "equivalent": false,
+      "defect": "Rejects Verified accounts and allows unverified states",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 24,
+      "killing_tests": [
+        "CreditScoreServiceTest$AccountIntegrationTests#accountOverloadUsesAccountStatus",
+        "CreditScoreServiceTest$HighValueTransactionTests#highValueApprovedWhenScoreAtLeast600",
+        "CreditScoreServiceTest$HighValueTransactionTests#highValueDeniedWhenScoreBelow600WithExactMessage",
+        "CreditScoreServiceTest$LowToMediumValueTests#lowToMediumTransactionsApprovedForAnyValidScore",
+        "CreditScoreServiceTest$CreditScoreRangeValidationTests#scoreBelow300ThrowsIllegalArgumentException",
+        "CreditScoreServiceTest$CreditScoreRangeValidationTests#scoreAbove850ThrowsIllegalArgumentException",
+        "CreditScoreServiceTest$AccountStateCheckTests#closedAccountRejectedRegardlessOfScore",
+        "CreditScoreServiceTest$AccountStateCheckTests#closedAndSuspendedRejectImmediatelyBeforeScoreRangeCheck",
+        "CreditScoreServiceTest$AccountStateCheckTests#suspendedAccountRejectedRegardlessOfScore",
+        "CreditScoreServiceTest$AccountStateCheckTests#unverifiedOrNullStatusRejected"
+      ]
+    },
+    {
+      "mutant_id": "M18",
+      "file_line": "src/main/java/com/banking/credit/CreditScoreService.java:60",
+      "short_file_line": "CreditScoreService.java:60",
+      "mutation_type": "ROR (Boundary <= to <)",
+      "original": "if (amount <= HIGH_VALUE_THRESHOLD) {",
+      "mutated": "if (amount < HIGH_VALUE_THRESHOLD) {",
+      "equivalent": false,
+      "defect": "Treats exact $500.00 request as high-value (> $500)",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 2,
+      "killing_tests": [
+        "CreditScoreServiceTest$LowToMediumValueTests#lowToMediumTransactionsApprovedForAnyValidScore"
+      ]
+    },
+    {
+      "mutant_id": "M19",
+      "file_line": "src/main/java/com/banking/credit/CreditScoreService.java:64",
+      "short_file_line": "CreditScoreService.java:64",
+      "mutation_type": "ROR (Boundary >= to >)",
+      "original": "if (creditScore >= HIGH_VALUE_MIN_SCORE) {",
+      "mutated": "if (creditScore > HIGH_VALUE_MIN_SCORE) {",
+      "equivalent": false,
+      "defect": "Rejects high-value request at exact credit score 600",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 2,
+      "killing_tests": [
+        "CreditScoreServiceTest$HighValueTransactionTests#highValueApprovedWhenScoreAtLeast600"
+      ]
+    },
+    {
+      "mutant_id": "M20",
+      "file_line": "src/main/java/com/banking/credit/CreditScoreService.java:85",
+      "short_file_line": "CreditScoreService.java:85",
+      "mutation_type": "ROR (Boundary < to <=)",
+      "original": "if (creditScore < MIN_CREDIT_SCORE || creditScore > MAX_CREDIT_SCORE) {",
+      "mutated": "if (creditScore <= MIN_CREDIT_SCORE || creditScore > MAX_CREDIT_SCORE) {",
+      "equivalent": false,
+      "defect": "Throws IllegalArgumentException at valid boundary score 300",
+      "status": "KILLED",
+      "tests_run": 44,
+      "failures": 4,
+      "killing_tests": [
+        "CreditScoreServiceTest$HighValueTransactionTests#highValueDeniedWhenScoreBelow600WithExactMessage",
+        "CreditScoreServiceTest$LowToMediumValueTests#lowToMediumTransactionsApprovedForAnyValidScore",
+        "CreditScoreServiceTest$CreditScoreRangeValidationTests#boundaryValidScoresDoNotThrow"
+      ]
+    },
+    {
+      "mutant_id": "M21",
+      "file_line": "src/main/java/com/banking/controller/AccountService.java:22",
+      "short_file_line": "AccountService.java:22",
+      "mutation_type": "COR (Equivalent Redundant Guard)",
+      "original": "if (amount <= 0 || amount > source.getBalance()) return false;",
+      "mutated": "if (amount <= 0) return false;",
+      "equivalent": true,
+      "defect": "Equivalent: source.withdraw(amount) on L26 enforces identical amount > balance check with zero prior side effects",
+      "status": "EQUIVALENT (SURVIVED)",
+      "tests_run": 44,
+      "failures": 0,
+      "killing_tests": []
+    }
+  ]
+}

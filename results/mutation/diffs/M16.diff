@@ -1,0 +1,10 @@
+--- a/src/main/java/com/banking/controller/ClientController.java
++++ b/src/main/java/com/banking/controller/ClientController.java
+@@ -24,6 +24,6 @@
+ 
+     public String handleTransfer(Account source, Account target, double amount) {
+         boolean success = accountService.transfer(source, target, amount);
+-        return success ? "Transfer successful" : TRANSFER_FAILED_MSG;
++        return !success ? "Transfer successful" : TRANSFER_FAILED_MSG;
+     }
+ }

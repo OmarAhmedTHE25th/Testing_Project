@@ -1,0 +1,11 @@
+--- a/src/main/java/com/banking/credit/CreditScoreService.java
++++ b/src/main/java/com/banking/credit/CreditScoreService.java
+@@ -38,7 +38,7 @@
+     @Override
+     public CreditCheckResult evaluateTransaction(int creditScore, double amount, String accountStatus) {
+         // 1. Account State Check (immediate rejection for Closed, Suspended, Unverified, or null)
+-        if (!"Verified".equals(accountStatus)) {
++        if ("Verified".equals(accountStatus)) {
+             return new CreditCheckResult(
+                     false,
+                     "Transaction denied: Account status '" + accountStatus + "' is not Verified."

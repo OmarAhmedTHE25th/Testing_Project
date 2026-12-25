@@ -1,0 +1,11 @@
+--- a/src/main/java/com/banking/model/Account.java
++++ b/src/main/java/com/banking/model/Account.java
+@@ -21,7 +21,7 @@
+     }
+ 
+     public boolean withdraw(double amount) {
+-        if (status.equals("Closed") || status.equals("Suspended")) {
++        if (status.equals("Closed")) {
+             return false;
+         }
+         if (amount > balance) {
