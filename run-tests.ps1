@@ -29,5 +29,11 @@ $testFiles = Get-ChildItem -Path "src\test\java" -Recurse -Filter "*.java" | For
 & $javac -cp "out\main;$cp" -d "out\test" $testFiles
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-& $java -cp "out\main;out\test;$cp" com.banking.TestRunner com.banking.credit
-exit $LASTEXITCODE
+$bankingExitCode = 0
+& $java -cp "out\main;out\test;$cp" com.banking.TestRunner banking
+if ($LASTEXITCODE -ne 0) { $bankingExitCode = $LASTEXITCODE }
+
+& $java -cp "out\main;out\test;$cp" com.banking.TestRunner com.banking
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+exit $bankingExitCode
